@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ex-TWers Kerala Road Trip • Dec 24–30, 2026</title>
-  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -36,802 +34,1388 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .tab-panel {
-      animation: fadeIn 0.22s ease-out;
+    .view-fade {
+      animation: fadeIn 0.24s ease-out;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .accordion-chevron {
+      transition: transform 0.22s ease;
+    }
+    .accordion-open .accordion-chevron {
+      transform: rotate(180deg);
     }
   </style>
 </head>
-<body class="bg-sandBg text-charcoal font-sans antialiased selection:bg-emeraldDeep selection:text-white">
+<body class="min-h-screen bg-sandBg text-charcoal font-sans antialiased selection:bg-emeraldDeep selection:text-white">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-emeraldDeep px-4 py-3 text-sm font-medium text-white shadow-xl border border-emerald-700/50 transition-all">
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-emerald-700/50 bg-emeraldDeep px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
     <div class="flex items-center gap-2">
-      <svg class="h-5 w-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <svg class="h-5 w-5 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
       </svg>
       <span id="toast-message">Copied to clipboard!</span>
     </div>
   </div>
 
-  <!-- Sticky Header & Tab Navigation -->
-  <header class="sticky top-0 z-40 bg-emeraldDeep text-white shadow-md">
-    <div class="mx-auto max-w-6xl px-4 pt-3.5 pb-2.5 sm:px-6">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold tracking-wide text-amber-200 backdrop-blur-sm">
-              🌴 Dec 24 Night – Dec 30, 2026 • 4 Adults + Anaya (9)
-            </span>
-            <span class="inline-flex items-center rounded-full bg-tealBackwater px-2.5 py-0.5 text-xs font-semibold text-white">
-              🚗 Nexon + Rooftop Carrier
-            </span>
-            <span class="inline-flex items-center rounded-full bg-marigold/90 px-2.5 py-0.5 text-xs font-semibold text-white">
-              Updated Dec 12
-            </span>
-          </div>
-          <h1 class="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">
-            Ex-TWers Kerala Road Trip
-          </h1>
-        </div>
-
-        <!-- Action Button: Copy WhatsApp Summary -->
-        <div class="flex items-center gap-2">
-          <button
-            id="copy-wa-btn"
-            onclick="copyWhatsAppSummary()"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-marigold px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 active:scale-[0.98] transition cursor-pointer w-full sm:w-auto"
-          >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            Copy WhatsApp Summary
-          </button>
-        </div>
+  <!-- ========================================================= -->
+  <!-- TOP-LEVEL SPLIT LANDING SCREEN                            -->
+  <!-- ========================================================= -->
+  <section id="landing-screen" class="view-fade flex min-h-screen flex-col justify-between bg-gradient-to-br from-emeraldDeep via-[#0d4132] to-tealBackwater px-4 py-8 text-white sm:px-6 sm:py-12">
+    <div class="mx-auto w-full max-w-5xl">
+      <!-- Top Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold tracking-wide text-amber-200 backdrop-blur-sm">
+          🌴 Dec 24 Night – Dec 30, 2026
+        </span>
+        <span class="inline-flex items-center rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+          👥 4 Adults + Anaya (9)
+        </span>
+        <span class="inline-flex items-center rounded-full bg-marigold px-3 py-1 text-xs font-semibold text-white shadow-sm">
+          Updated Dec 12
+        </span>
       </div>
 
-      <!-- Horizontal Scrollable Tab Bar -->
-      <nav aria-label="Trip Sections" class="no-scrollbar mt-3 -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-        <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer bg-white text-emeraldDeep shadow-sm">
-          1. Overview &amp; Route
-        </button>
-        <button onclick="switchTab('daybyday')" data-tab="daybyday" class="tab-btn whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer text-emerald-100 hover:bg-white/10">
-          2. Day-by-Day Plan
-        </button>
-        <button onclick="switchTab('stops')" data-tab="stops" class="tab-btn whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer text-emerald-100 hover:bg-white/10">
-          3. On-Route Stops
-        </button>
-        <button onclick="switchTab('bookings')" data-tab="bookings" class="tab-btn whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer text-emerald-100 hover:bg-white/10">
-          4. Stays &amp; Budget
-        </button>
-        <button onclick="switchTab('rules')" data-tab="rules" class="tab-btn whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer text-emerald-100 hover:bg-white/10">
-          5. Rules &amp; Checklist
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-
-    <!-- ========================================================= -->
-    <!-- TAB 1: OVERVIEW & ROUTE                                   -->
-    <!-- ========================================================= -->
-    <section id="tab-overview" class="tab-panel space-y-6">
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div class="rounded-2xl bg-white p-4 shadow-sm border border-stone-200/80">
-          <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Duration</p>
-          <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">6 Days / 5 Nights</p>
-          <p class="text-xs text-stone-500">+ Dec 24 overnight start</p>
-        </div>
-        <div class="rounded-2xl bg-white p-4 shadow-sm border border-stone-200/80">
-          <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Bookings Status</p>
-          <p class="mt-1 text-lg font-extrabold text-emeraldDeep sm:text-xl">2 Done • 2 Open</p>
-          <p class="text-xs text-stone-500">Kochi &amp; Houseboat locked</p>
-        </div>
-        <div class="rounded-2xl bg-white p-4 shadow-sm border border-stone-200/80">
-          <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Est. Loop Distance</p>
-          <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">~1,750 km</p>
-          <p class="text-xs text-stone-500">West in, South/East out</p>
-        </div>
-        <div class="rounded-2xl bg-amber-50 p-4 shadow-sm border border-amber-200">
-          <p class="text-xs font-semibold uppercase tracking-wider text-marigold">Wedding Anchor</p>
-          <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">Dec 27 • 7:00 PM</p>
-          <p class="text-xs text-amber-800">Thodupuzha (stay Kochi)</p>
-        </div>
-      </div>
-
-      <!-- Locked Decisions Banner -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">What Changed &amp; Is Now Finalized (Dec 12)</h2>
-          <span class="text-xs font-semibold text-tealBackwater">Route &amp; Stay Bases Locked • "Live Life King Size"</span>
-        </div>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          <div class="rounded-xl bg-sandBg p-4 border border-stone-200/70">
-            <div class="flex items-center gap-2 font-bold text-emeraldDeep">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emeraldDeep text-xs text-white">1</span>
-              Dec 24 Night Start → Isha → Valparai → Athirappilly
-            </div>
-            <p class="mt-1.5 text-sm text-stone-600">
-              Start Bangalore Dec 24 night to reach <strong>Isha Yoga Center (Coimbatore) by 6:00 AM</strong> for breakfast &amp; freshening up, leave by 9:00 AM through Valparai ghats, and stay <strong>2 full nights in Athirappilly (Dec 25 &amp; 26)</strong> instead of splitting 1N Valparai + 1N Athirappilly.
-            </p>
-          </div>
-          <div class="rounded-xl bg-sandBg p-4 border border-stone-200/70">
-            <div class="flex items-center gap-2 font-bold text-emeraldDeep">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emeraldDeep text-xs text-white">2</span>
-              Dec 27: Butterfly Park + Kochi Beach + Wedding
-            </div>
-            <p class="mt-1.5 text-sm text-stone-600">
-              Checkout Athirappilly → <strong>Thumboormuzhi Butterfly Park &amp; Hanging Bridge</strong> → <strong>Kochi beach &amp; lunch</strong> → <strong>7:00 PM Thodupuzha Wedding Reception</strong>. Overnight stay booked in <strong>Kochi (₹3,000 Airbnb)</strong>.
-            </p>
-          </div>
-          <div class="rounded-xl bg-emerald-50/70 p-4 border border-emerald-200">
-            <div class="flex items-center gap-2 font-bold text-emeraldDeep">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-tealBackwater text-xs text-white">3</span>
-              Dec 28: Grand Villa Houseboat Booked!
-            </div>
-            <p class="mt-1.5 text-sm text-stone-700">
-              Booked a private <strong>2-BR Super Deluxe Houseboat (Grand Villa)</strong> boarding at <strong>Kaippuzhamuttu (near Thanneermukkom Bund)</strong> at 12:00 PM! All meals included, AC 7 PM–7 AM, Wi-Fi &amp; OTT TV.
-            </p>
-          </div>
-          <div class="rounded-xl bg-amber-50/70 p-4 border border-amber-200">
-            <div class="flex items-center gap-2 font-bold text-marigold">
-              <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-marigold text-xs text-white">4</span>
-              Dec 29: South Kerala Finale (Jatayu + Temples + Varkala)
-            </div>
-            <p class="mt-1.5 text-sm text-stone-700">
-              After 9:00 AM boat checkout, head south for <strong>Jatayu Earth's Center</strong>, <strong>Sree Padmanabhaswamy Temple</strong> (plus optional cliffside <strong>Azhimala Shiva Temple</strong>—Pranay's top wish!), and overnight at <strong>Varkala Beach</strong> before driving home Dec 30.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Visual Final Route Corridor -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">Finalized Route Flow (North-to-South Loop)</h2>
-          <span class="text-xs font-medium text-tealBackwater">Hills &amp; Rainforest → Waterfalls → Backwaters → Cliffs &amp; Temples → Highway Home</span>
-        </div>
-
-        <div class="mt-5 grid gap-4 md:grid-cols-3">
-          <!-- Leg 1 -->
-          <div class="rounded-xl border-l-4 border-emeraldDeep bg-emerald-50/50 p-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Phase 1 • Hills &amp; Waterfalls (Dec 24–26)</p>
-            <ol class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
-              <li>1. Bangalore (Dec 24 Night Start)</li>
-              <li>2. Isha Yoga Center, Coimbatore (6:00 AM)</li>
-              <li>3. Pollachi → Valparai 40 Hairpins (9:00 AM)</li>
-              <li>4. Malakkappara Forest → Athirappilly</li>
-              <li class="text-xs text-emeraldDeep font-bold pt-1">Stay: Athirappilly Resort (Nights 1 &amp; 2)</li>
-            </ol>
-          </div>
-          <!-- Leg 2 -->
-          <div class="rounded-xl border-l-4 border-tealBackwater bg-teal-50/50 p-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-tealBackwater">Phase 2 • Wedding &amp; Backwaters (Dec 27–28)</p>
-            <ol class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
-              <li>5. Thumboormuzhi Park &amp; Hanging Bridge</li>
-              <li>6. Kochi Beach Lunch + Thodupuzha Wedding</li>
-              <li>7. Kochi Stay (Night 3 ✅ Booked)</li>
-              <li>8. Kaippuzhamuttu → Grand Villa Houseboat</li>
-              <li class="text-xs text-tealBackwater font-bold pt-1">Stay: Alleppey Houseboat (Night 4 ✅ Booked)</li>
-            </ol>
-          </div>
-          <!-- Leg 3 -->
-          <div class="rounded-xl border-l-4 border-marigold bg-amber-50/60 p-4">
-            <p class="text-xs font-bold uppercase tracking-wider text-marigold">Phase 3 • South Kerala &amp; Return (Dec 29–30)</p>
-            <ol class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
-              <li>9. Jatayu Earth's Center (Chadayamangalam)</li>
-              <li>10. Sree Padmanabhaswamy Temple (+ Azhimala opt.)</li>
-              <li>11. Varkala Beach Overnight (Night 5)</li>
-              <li>12. Varkala → Tenkasi/Madurai → Salem → Blr</li>
-              <li class="text-xs text-marigold font-bold pt-1">Home: Bangalore (Dec 30 Evening)</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full Route & Maps Table -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">Finalized Route &amp; Google Maps Overview</h2>
-        <div class="mt-4 overflow-x-auto">
-          <table class="w-full min-w-[700px] border-collapse text-left text-sm">
-            <thead>
-              <tr class="border-b border-stone-200 bg-sandBg text-xs font-bold uppercase tracking-wider text-stone-600">
-                <th class="rounded-tl-xl px-4 py-3">Date</th>
-                <th class="px-4 py-3">Leg</th>
-                <th class="px-4 py-3">Est. Distance</th>
-                <th class="px-4 py-3">Est. Drive (w/ breaks)</th>
-                <th class="px-4 py-3">Stay Base</th>
-                <th class="rounded-tr-xl px-4 py-3 text-right">Google Maps</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-stone-100">
-              <tr class="hover:bg-stone-50/80">
-                <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 24–25</td>
-                <td class="px-4 py-3">Bangalore → Isha → Valparai → Athirappilly</td>
-                <td class="px-4 py-3">~555 km</td>
-                <td class="px-4 py-3">~6.5h night + ~6.5h day</td>
-                <td class="px-4 py-3 font-medium">Athirappilly (Night 1) ⏳</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Bengaluru,+Karnataka&destination=Athirappilly+Water+Falls,+Kerala&waypoints=Isha+Yoga+Center,+Coimbatore|Aliyar+Dam,+Tamil+Nadu|Valparai,+Tamil+Nadu|Malakkappara,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
-                    Open Route ↗
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-stone-50/80">
-                <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 26 (Sat)</td>
-                <td class="px-4 py-3">Athirappilly Falls &amp; Resort Chill Day</td>
-                <td class="px-4 py-3">Local (~15 km)</td>
-                <td class="px-4 py-3">Relaxed</td>
-                <td class="px-4 py-3 font-medium">Athirappilly (Night 2) ⏳</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly+Water+Falls,+Kerala&destination=Vazhachal+Waterfalls,+Kerala&waypoints=Charpa+Falls,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
-                    Local Map ↗
-                  </a>
-                </td>
-              </tr>
-              <tr class="bg-amber-50/40 hover:bg-amber-50/70">
-                <td class="px-4 py-3 font-semibold text-marigold">Dec 27 (Sun)</td>
-                <td class="px-4 py-3 font-medium">Athirappilly → Kochi Beach → Thodupuzha <span class="text-xs text-marigold font-bold">(Wedding)</span></td>
-                <td class="px-4 py-3">~180–200 km</td>
-                <td class="px-4 py-3">~5–5.5 hrs total</td>
-                <td class="px-4 py-3 font-medium text-emeraldDeep">Kochi Airbnb (Night 3) ✅</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly,+Kerala&destination=Thodupuzha,+Kerala&waypoints=Thumboormuzhi+Hanging+Bridge,+Kerala|Cherai+Beach,+Kerala|Kochi,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-marigold/15 px-3 py-1.5 text-xs font-semibold text-marigold hover:bg-marigold hover:text-white transition">
-                    Open Route ↗
-                  </a>
-                </td>
-              </tr>
-              <tr class="bg-teal-50/40 hover:bg-teal-50/70">
-                <td class="px-4 py-3 font-semibold text-tealBackwater">Dec 28 (Mon)</td>
-                <td class="px-4 py-3 font-medium">Kochi → Kaippuzhamuttu (Grand Villa Houseboat)</td>
-                <td class="px-4 py-3">~55–65 km</td>
-                <td class="px-4 py-3">~1.5–2 hrs</td>
-                <td class="px-4 py-3 font-medium text-emeraldDeep">Alleppey Boat (Night 4) ✅</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Kochi,+Kerala&destination=Kaippuzhamuttu,+Kumarakom,+Kerala&waypoints=Thanneermukkom+Bund,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-tealBackwater/15 px-3 py-1.5 text-xs font-semibold text-tealBackwater hover:bg-tealBackwater hover:text-white transition">
-                    Open Route ↗
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-stone-50/80">
-                <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 29 (Tue)</td>
-                <td class="px-4 py-3">Alleppey → Jatayu → Padmanabhaswamy → Varkala</td>
-                <td class="px-4 py-3">~245–265 km</td>
-                <td class="px-4 py-3">~6.5–7.5 hrs driving</td>
-                <td class="px-4 py-3 font-medium">Varkala Beach (Night 5) ⏳</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Kaippuzhamuttu,+Kerala&destination=Varkala+Beach,+Kerala&waypoints=Jatayu+Earth's+Center,+Kerala|Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
-                    Open Route ↗
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-stone-50/80">
-                <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 30 (Wed)</td>
-                <td class="px-4 py-3">Varkala → Tenkasi → Madurai → Salem → Bangalore</td>
-                <td class="px-4 py-3">~685–730 km</td>
-                <td class="px-4 py-3">~12–13.5 hrs</td>
-                <td class="px-4 py-3 font-medium">Home (Bangalore)</td>
-                <td class="px-4 py-3 text-right">
-                  <a href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Thenmala,+Kerala|Tenkasi,+Tamil+Nadu|Madurai,+Tamil+Nadu|Dindigul,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
-                    Open Route ↗
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="mt-3 text-xs text-stone-500">
-          *Note: Drive times are typical planning estimates and can stretch during Christmas–New Year week. Always check live traffic before leaving each stop.
+      <!-- Hero Title -->
+      <div class="mt-6 text-center">
+        <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          Ex-TWers Kerala Road Trip
+        </h1>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-emerald-100/90 sm:text-base">
+          Choose how you want to view the trip: jump straight into the locked Dec 24–30 itinerary, or trace how our chats and group call shaped the final loop.
         </p>
       </div>
 
-      <!-- Group Vibe Match -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">How Everyone's Wishlist Is Covered</h2>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div class="rounded-xl bg-sandBg p-3.5 border border-stone-200/70">
-            <p class="font-bold text-emeraldDeep">Pranay</p>
-            <p class="mt-1 text-xs text-stone-600">Valparai–Athirappilly scenic drive, Varkala cliff beach, Jatayu statue, pool reel recreation &amp; Azhimala Shiva Temple option!</p>
-          </div>
-          <div class="rounded-xl bg-sandBg p-3.5 border border-stone-200/70">
-            <p class="font-bold text-emeraldDeep">Chandni</p>
-            <p class="mt-1 text-xs text-stone-600">Overnight Super Deluxe Alleppey houseboat, waterfalls, campfire/jamming night &amp; reel-worthy beaches &amp; hills.</p>
-          </div>
-          <div class="rounded-xl bg-sandBg p-3.5 border border-stone-200/70">
-            <p class="font-bold text-emeraldDeep">Ravi Teja</p>
-            <p class="mt-1 text-xs text-stone-600">Nexon + rooftop carrier road trip, golden-hour DSLR/reel spots (Isha dawn, Athirappilly, Backwaters sunset, Varkala cliff).</p>
-          </div>
-          <div class="rounded-xl bg-sandBg p-3.5 border border-stone-200/70">
-            <p class="font-bold text-emeraldDeep">Shiva Raju</p>
-            <p class="mt-1 text-xs text-stone-600">Epic playlists across overnight highway, 40 hairpins, rainforest corridor &amp; "Live in the Moment" houseboat vibes.</p>
-          </div>
-          <div class="rounded-xl bg-amber-50 p-3.5 border border-amber-200/80">
-            <p class="font-bold text-marigold">Anaya (9 yrs)</p>
-            <p class="mt-1 text-xs text-amber-900">Resort pool, Nilgiri Tahr &amp; monkeys, Butterfly Park, houseboat cruise, Jatayu cable car, Varkala beach &amp; <em>Roar</em> sing-alongs!</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 2: DAY-BY-DAY PLAN                                    -->
-    <!-- ========================================================= -->
-    <section id="tab-daybyday" class="tab-panel hidden space-y-5">
-      <!-- Day Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-3.5 shadow-sm border border-stone-200/80">
-        <span class="text-xs font-bold uppercase tracking-wider text-stone-500 mr-1">Jump / Filter:</span>
-        <button onclick="filterDays('all')" data-day-filter="all" class="day-filter-btn rounded-xl bg-emeraldDeep px-3.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer">All Days</button>
-        <button onclick="filterDays('1')" data-day-filter="1" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 24–25 (Isha &amp; Valparai)</button>
-        <button onclick="filterDays('2')" data-day-filter="2" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 26 (Athirappilly)</button>
-        <button onclick="filterDays('3')" data-day-filter="3" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 27 (Wedding)</button>
-        <button onclick="filterDays('4')" data-day-filter="4" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 28 (Houseboat)</button>
-        <button onclick="filterDays('5')" data-day-filter="5" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 29 (Jatayu &amp; Varkala)</button>
-        <button onclick="filterDays('6')" data-day-filter="6" class="day-filter-btn rounded-xl bg-stone-100 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 30 (Return)</button>
-      </div>
-
-      <!-- Day Cards Container -->
-      <div id="day-cards-container" class="space-y-5">
-        <!-- Day 1: Dec 24 Night & Dec 25 -->
-        <article data-day="1" class="day-card rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-1 text-xs font-bold text-emeraldDeep">DAY 1 • THU NIGHT DEC 24 – FRI DEC 25</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Bangalore → Isha Yoga Center → Valparai → Athirappilly</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">~555 km total • Stay: Athirappilly Resort (Night 1 of 2)</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Bengaluru,+Karnataka&destination=Athirappilly+Water+Falls,+Kerala&waypoints=Isha+Yoga+Center,+Coimbatore|Aliyar+Dam,+Tamil+Nadu|Valparai,+Tamil+Nadu|Malakkappara,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emeraldDeep px-4 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition shrink-0">
-              🗺️ Full Day Route in Maps ↗
-            </a>
-          </div>
-          <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
-            <strong>⏰ Critical Forest Cutoff Alert:</strong> The <strong>Malakkappara → Vazhachal</strong> rainforest checkpost stops entry around <strong>4:30 PM</strong> (hard close 6:00 PM). Leaving Isha at <strong>9:00 AM sharp</strong> gives you ~5.5 hrs to cover Isha → Pollachi → Valparai 40 hairpins → Malakkappara (~175 km). Keep photo stops crisp and tank up fuel in Pollachi/Valparai!
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>Dec 24 Night (~10:30–11:00 PM):</strong> Depart Bangalore via NH 44 (Hosur → Salem → Avinashi → Coimbatore bypass). Rotate drivers so Ravi &amp; Shiva stay fresh.</li>
-            <li><strong>6:00 AM – 9:00 AM (Isha Yoga Center, Coimbatore):</strong> Arrive right as gates open (6:00 AM). Visit the <strong>112-ft Adiyogi Shiva statue</strong> in cool dawn light, freshen up, and have breakfast.</li>
-            <li><strong>9:00 AM – 1:30 PM (Valparai Ghat Road):</strong> Drive via Pollachi → <strong>Aliyar Checkpost</strong> (scan TN Valparai e-Pass) → quick stops at <strong>Aliyar Dam</strong>, <strong>Monkey Falls</strong>, and <strong>Loam's View Point (9th hairpin)</strong> for valley panoramas &amp; Nilgiri Tahr spotting. Grab lunch in Valparai (~1:00 PM).</li>
-            <li><strong>2:00 PM – 5:30 PM (Rainforest Corridor → Athirappilly):</strong> Pass <strong>Upper Sholayar Dam</strong> → enter <strong>Malakkappara Forest Checkpost</strong> by ~2:30–3:00 PM → scenic 45 km rainforest drive past <strong>Vazhachal</strong> &amp; <strong>Charpa Falls</strong> → check into Athirappilly resort by evening.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins:</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=Isha+Yoga+Center,+Coimbatore" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Isha Yoga Center ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Aliyar+Dam,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Aliyar Dam ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Monkey+Falls,+Valparai" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Monkey Falls ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Loams+View+Point,+Valparai" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Loam's View Point ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Upper+Sholayar+Dam,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Sholayar Dam ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Malakkappara,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Malakkappara ↗</a>
-          </div>
-        </article>
-
-        <!-- Day 2: Dec 26 -->
-        <article data-day="2" class="day-card rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-1 text-xs font-bold text-tealBackwater">DAYS 2 &amp; 3 • SATURDAY, DEC 26 • ZERO TRANSIT</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Athirappilly Waterfalls &amp; Resort Unwind</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">Local only • Recovery day after overnight drive • Stay: Athirappilly Resort (Night 2 of 2)</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly+Water+Falls,+Kerala&destination=Vazhachal+Waterfalls,+Kerala&waypoints=Charpa+Falls,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-tealBackwater px-4 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition shrink-0">
-              🗺️ Waterfalls Loop Map ↗
-            </a>
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>Morning (8:30–11:30 AM):</strong> Beat the Christmas weekend tour buses by visiting <strong>Athirappilly Waterfalls</strong> early (opens 8:00 AM). Walk the upper viewpoint AND take the <strong>trek down to the base of the falls</strong> (wear grippy footwear—misty rocks!).</li>
-            <li><strong>Optional Quick Drive (11:30 AM–1:00 PM):</strong> Visit <strong>Charpa Falls</strong> &amp; <strong>Vazhachal Waterfalls</strong> (same entry ticket covers both!) if you breezed past them on Dec 25 evening.</li>
-            <li><strong>Afternoon &amp; Evening ("Aaram Se"):</strong> Zero packing, zero long drives! Enjoy the <strong>resort pool</strong> (time to recreate Pranay's pool sticker!), valley views, board games, music/karaoke jamming &amp; <strong>evening campfire</strong>.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins:</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=Athirappilly+Water+Falls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Athirappilly Waterfalls ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Charpa+Falls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Charpa Falls ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Vazhachal+Waterfalls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Vazhachal Falls ↗</a>
-          </div>
-        </article>
-
-        <!-- Day 3: Dec 27 Wedding Day -->
-        <article data-day="3" class="day-card rounded-2xl bg-white p-5 shadow-sm border-2 border-amber-300/80 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-marigold/15 px-2.5 py-1 text-xs font-bold text-marigold">DAY 4 • SUNDAY, DEC 27 • WEDDING RECEPTION</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Athirappilly → Butterfly Park → Kochi Beach → Thodupuzha</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">~180–200 km total • Stay: Booked Kochi Airbnb (Night 3 ✅)</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly,+Kerala&destination=Thodupuzha,+Kerala&waypoints=Thumboormuzhi+Hanging+Bridge,+Kerala|Cherai+Beach,+Kerala|Kochi,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-marigold px-4 py-2 text-xs font-semibold text-white hover:bg-amber-600 transition shrink-0">
-              🗺️ Full Day Route in Maps ↗
-            </a>
-          </div>
-          <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
-            <strong>💡 Smart Timing Tip for Dec 27:</strong> <strong>Cherai Beach</strong> (~1 hr 15 min from Thumboormuzhi) is much quicker to reach than Fort Kochi (which gets heavy Christmas-week traffic). Aim to reach your <strong>Kochi Airbnb by 3:00–3:30 PM</strong> so everyone can shower, dress up, and leave by <strong>5:15 PM</strong> for the 7:00 PM reception in Thodupuzha (~1.5 hrs drive).
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>8:30–10:15 AM (En-Route Stop):</strong> Checkout Athirappilly &amp; visit <strong>Thumboormuzhi Butterfly Park &amp; Hanging Bridge</strong> (Anaya's favorite!) plus a quick stroll across to <strong>Ezhattumugham</strong>.</li>
-            <li><strong>11:30 AM–2:15 PM (Kochi Beach &amp; Lunch):</strong> Stop at <strong>Cherai Beach</strong> (or <strong>Kuzhuppilly / Fort Kochi</strong> if preferred) for beach sightseeing, breezy photos, and a relaxed Kerala seafood/veg lunch.</li>
-            <li><strong>3:15–5:15 PM (Check-in &amp; Get Ready):</strong> Check into the booked <strong>Kochi Airbnb (₹3,000)</strong>, rest up, and get ready for the evening.</li>
-            <li><strong>7:00 PM (Wedding Reception):</strong> Drive to <strong>Thodupuzha</strong> for Mariya's wedding reception &amp; dinner, then return to Kochi Airbnb for the night.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins:</span>
-            <a href="https://maps.app.goo.gl/EyGT3qByCVa25NJY8" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Thumboormuzhi Hanging Bridge ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Thumboormuzhi+Butterfly+Park,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Butterfly Park ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Cherai+Beach,+Kochi,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Cherai Beach ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Fort+Kochi+Beach,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Fort Kochi (Alt.) ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Thodupuzha,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Thodupuzha ↗</a>
-          </div>
-        </article>
-
-        <!-- Day 4: Dec 28 Houseboat -->
-        <article data-day="4" class="day-card rounded-2xl bg-white p-5 shadow-sm border-2 border-tealBackwater/40 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-1 text-xs font-bold text-tealBackwater">DAY 5 • MONDAY, DEC 28 • BOOKED HOUSEBOAT ✅</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Kochi → Alleppey (Grand Villa Super Deluxe Houseboat)</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">~55–65 km (~1.5–2 hrs) • Boarding: Kaippuzhamuttu near Thanneermukkom Bund (Night 4 ✅)</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Kochi,+Kerala&destination=Kaippuzhamuttu,+Kumarakom,+Kerala&waypoints=Thanneermukkom+Bund,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-tealBackwater px-4 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition shrink-0">
-              🗺️ Route to Boat Jetty ↗
-            </a>
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>Before 9:00 AM:</strong> Inform <strong>Grand Villa Houseboat</strong> (+91 9497002006) of any special food/veg/kid meal preferences before 9:00 AM!</li>
-            <li><strong>9:00 AM Departure:</strong> Start from Kochi toward <strong>Kaippuzhamuttu (near Thanneermukkom Bund)</strong> (~1.5–2 hrs drive via Vaikom or Cherthala). Optional coffee/photo stop at <strong>Thanneermukkom Bund</strong> or <strong>Maravanthuruthu</strong> if early.</li>
-            <li><strong>12:00 PM Sharp (Check-in &amp; Boarding):</strong> Clear balance amount before cruise starts. Settle into your private <strong>2-BR Super Deluxe Houseboat</strong> (ensuite baths, Wi-Fi, OTT TV).</li>
-            <li><strong>12:00 PM – 5:30 PM (Confirmed Cruise Route):</strong> Sail through <strong>Puthen Kayal → Cheeppunkal → Kavanattinkara (near Bird Sanctuary) → Kumarakom Jetty → Pathiramanal Island → Muhamma → Kayappuram → Thanneermukkom Bund → Vechoorkayal</strong>. Lunch break 1:30–2:30 PM; evening snacks &amp; sunset on deck!</li>
-            <li><strong>Evening &amp; Night:</strong> Boat halts by shore at 5:30 PM. AC runs <strong>7:00 PM – 7:00 AM</strong>. Dinner served before 10:00 PM kitchen close; lobby open till 11:00 PM.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins:</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kaippuzhamuttu,+Kumarakom,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Kaippuzhamuttu Jetty ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Thanneermukkom+Bund,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Thanneermukkom Bund ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Pathiramanal+Island,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Pathiramanal Island ↗</a>
-          </div>
-        </article>
-
-        <!-- Day 5: Dec 29 Jatayu + Padmanabhaswamy + Varkala -->
-        <article data-day="5" class="day-card rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-1 text-xs font-bold text-emeraldDeep">DAY 6 • TUESDAY, DEC 29 • SOUTH KERALA HIGHLIGHT</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Alleppey → Jatayu Earth's Center → Padmanabhaswamy Temple → Varkala</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">~245–265 km total • ~6.5–7.5 hrs driving • Stay: Varkala Beach (Night 5 ⏳)</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Kaippuzhamuttu,+Kerala&destination=Varkala+Beach,+Kerala&waypoints=Jatayu+Earth's+Center,+Kerala|Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emeraldDeep px-4 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition shrink-0">
-              🗺️ Full Day Route in Maps ↗
-            </a>
-          </div>
-          <div class="mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emeraldDeep">
-            <strong>🛕 Temple Darshan &amp; Azhimala Combo Trick:</strong> <strong>Sree Padmanabhaswamy Temple</strong> evening darshan is open <strong>4:30–6:15 PM</strong> &amp; <strong>6:45–7:20 PM</strong> (strict traditional dress code—carry mundu/saree in a day bag!). Want to squeeze in <strong>Azhimala Shiva Temple</strong> (Pranay's #1 priority, 22 km south, open till <strong>7:30 PM</strong>)? Do Padmanabhaswamy at <strong>4:30 PM</strong> then dash to Azhimala for sunset/illuminated cliff views by ~6:30 PM—or vice versa (Azhimala 4:00 PM → Padmanabhaswamy 6:45 PM slot)!
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>8:00–9:00 AM (Morning Cruise &amp; Checkout):</strong> Final backwater sunrise cruise &amp; breakfast; checkout sharply at <strong>9:00 AM</strong> from Kaippuzhamuttu.</li>
-            <li><strong>9:00 AM – 12:30 PM (Drive to Jatayu):</strong> Head south (~125 km, ~3–3.5 hrs via Alappuzha → Kayamkulam → Kottarakkara) to <strong>Jatayu Earth's Center</strong> (Chadayamangalam).</li>
-            <li><strong>12:30 PM – 2:45 PM (Jatayu Earth's Center + Lunch):</strong> Ride the Swiss cable car up to the world's largest bird sculpture (huge hit for Anaya &amp; Ravi's camera!), then grab lunch along MC Road.</li>
-            <li><strong>2:45 PM – 6:15 PM (Thiruvananthapuram Temples):</strong> Drive ~50 km (~1.5 hrs) to <strong>Sree Padmanabhaswamy Temple</strong> for the <strong>4:30–6:15 PM</strong> darshan. Optional add-on: <strong>Azhimala Cave &amp; Cliff Shiva Temple</strong> (~40 min south, open till 7:30 PM).</li>
-            <li><strong>Evening (~7:00–8:30 PM):</strong> Drive north (~45 km, ~1.5 hrs) to <strong>Varkala Beach</strong>, check into stay, and enjoy cliffside dinner/waves.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins:</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=Jatayu+Earth's+Center,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Jatayu Earth's Center ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Padmanabhaswamy Temple ↗</a>
-            <a href="https://maps.app.goo.gl/BJNqwujH7u5uSSAA9" target="_blank" rel="noopener noreferrer" class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-marigold border border-amber-300 hover:bg-marigold hover:text-white">⭐ Azhimala Shiva Temple ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Varkala+Beach,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Varkala Beach ↗</a>
-          </div>
-        </article>
-
-        <!-- Day 6: Dec 30 Return -->
-        <article data-day="6" class="day-card rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-1 text-xs font-bold text-emeraldDeep">DAY 7 • WEDNESDAY, DEC 30 • RETURN HOME</span>
-              <h3 class="mt-1.5 text-lg font-extrabold text-charcoal sm:text-xl">Varkala → Madurai → Dindigul → Salem → Bangalore</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-500">~685–730 km • ~12–13.5 hrs with breaks • Two Return Route Options</p>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Thenmala,+Kerala|Tenkasi,+Tamil+Nadu|Madurai,+Tamil+Nadu|Dindigul,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emeraldDeep px-4 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition shrink-0">
-              🗺️ Tenkasi–Madurai Route ↗
-            </a>
-          </div>
-          <ul class="mt-4 space-y-2 text-sm text-stone-700 list-disc pl-5">
-            <li><strong>6:00–7:00 AM (Varkala Cliff Sunrise):</strong> Optional quick golden-hour cliff stroll/coffee before packing the rooftop carrier and rolling out by <strong>7:00 AM</strong> (latest 7:30 AM to beat night fatigue).</li>
-            <li><strong>Route Option A (Shorter &amp; Scenic — ~685 km):</strong> Varkala → Punalur → <strong>Thenmala / Aryankavu Forest Pass</strong> → <strong>Tenkasi</strong> → Rajapalayam → Madurai → Dindigul → Salem → Bangalore.</li>
-            <li><strong>Route Option B (Pure 4/6-Lane Highway — ~730 km):</strong> Varkala → Trivandrum Bypass → Nagercoil → Tirunelveli → Madurai → Dindigul → Salem → Bangalore (smoother highway cruising, avoids narrow ghat trucks).</li>
-            <li><strong>Food Stops:</strong> Breakfast near Tenkasi/Tirunelveli; iconic <strong>Dindigul Biryani</strong> lunch stop (~2:00 PM); filter coffee near Salem; arrive Bangalore around <strong>8:00–9:30 PM</strong>.</li>
-          </ul>
-          <div class="mt-4 flex flex-wrap gap-2 pt-3 border-t border-stone-100">
-            <span class="text-xs font-semibold text-stone-400 self-center mr-1">Pins &amp; Alt Route:</span>
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Nagercoil,+Tamil+Nadu|Tirunelveli,+Tamil+Nadu|Madurai,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving" target="_blank" rel="noopener noreferrer" class="rounded-full bg-emeraldDeep/10 px-3 py-1 text-xs font-semibold text-emeraldDeep border border-emeraldDeep/20 hover:bg-emeraldDeep hover:text-white">🛣️ Option B: NH 44 Highway Route ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Varkala+North+Cliff,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Varkala North Cliff ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Thenmala,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Thenmala Pass ↗</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Dindigul,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater border border-stone-200 hover:border-tealBackwater">Dindigul ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 3: ON-ROUTE STOPS & MINI-DETOURS                      -->
-    <!-- ========================================================= -->
-    <section id="tab-stops" class="tab-panel hidden space-y-5">
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Two Large Interactive Hero Cards -->
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:gap-7">
+        <!-- Card 1: Finalised Trip Plan -->
+        <button
+          type="button"
+          onclick="enterMode('finalised')"
+          class="group relative flex flex-col justify-between rounded-3xl border border-white/20 bg-white p-6 text-left text-charcoal shadow-2xl transition duration-200 hover:-translate-y-1 hover:border-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 sm:p-8 cursor-pointer"
+        >
           <div>
-            <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">Updated En-Route Stops &amp; Mini-Detours</h2>
-            <p class="text-xs text-stone-500">Tailored to the finalized Dec 24–30 route—filter by day, detour time, or crew vibe.</p>
-          </div>
-          <span id="stops-count" class="text-xs font-bold text-tealBackwater">Showing 24 stops</span>
-        </div>
-
-        <!-- Dual Filter Bar -->
-        <div class="mt-4 grid gap-3 sm:grid-cols-2">
-          <div>
-            <label for="stop-day-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Filter by Day</label>
-            <select id="stop-day-select" onchange="renderStops()" class="w-full rounded-xl border border-stone-300 bg-sandBg px-3.5 py-2 text-sm font-medium text-charcoal focus:border-emeraldDeep focus:outline-none">
-              <option value="all">All Days (Dec 24–30)</option>
-              <option value="1">Dec 24–25: Isha → Valparai → Athirappilly</option>
-              <option value="2">Dec 26: Athirappilly Local</option>
-              <option value="3">Dec 27: Athirappilly → Kochi → Thodupuzha</option>
-              <option value="4">Dec 28: Kochi → Alleppey Houseboat</option>
-              <option value="5">Dec 29: Alleppey → Jatayu → TVM → Varkala</option>
-              <option value="6">Dec 30: Varkala → Bangalore Return</option>
-            </select>
-          </div>
-          <div>
-            <label for="stop-type-select" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Filter by Detour / Vibe</label>
-            <select id="stop-type-select" onchange="renderStops()" class="w-full rounded-xl border border-stone-300 bg-sandBg px-3.5 py-2 text-sm font-medium text-charcoal focus:border-emeraldDeep focus:outline-none">
-              <option value="all">All Types &amp; Vibes</option>
-              <option value="on-route">Right On-Route (0 min detour)</option>
-              <option value="quick">Quick Detour (≤ 20 min)</option>
-              <option value="scenic">Scenic Detour (25–45 min)</option>
-              <option value="kid">Kid / Anaya Friendly</option>
-              <option value="photo">Reels &amp; Photo Spot</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dynamic Stops Grid -->
-      <div id="stops-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 4: STAYS, BOOKINGS & EXPENSE SPLIT                    -->
-    <!-- ========================================================= -->
-    <section id="tab-bookings" class="tab-panel hidden space-y-6">
-      <!-- Stays Status Board -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-1 text-xs font-bold text-emeraldDeep">LIVE BOOKING TRACKER</span>
-            <h2 class="mt-1.5 text-lg font-bold text-emeraldDeep sm:text-xl">Stays Status (5 Nights • Dec 25–30)</h2>
-          </div>
-          <span class="text-xs font-semibold text-stone-500">Expenses tracked in Ravi's <strong>GPay Group</strong></span>
-        </div>
-
-        <div class="mt-5 grid gap-4 md:grid-cols-2">
-          <!-- Stay 1: Athirappilly -->
-          <div class="rounded-2xl border-2 border-amber-300/80 bg-amber-50/40 p-5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-marigold">Nights 1 &amp; 2 • Dec 25–27</span>
-              <span class="rounded-full bg-marigold px-2.5 py-0.5 text-xs font-semibold text-white">⏳ Pending</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emeraldDeep/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emeraldDeep">
+                ✅ Ready to Drive
+              </span>
+              <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">
+                4 Views
+              </span>
             </div>
-            <h3 class="mt-1.5 text-base font-extrabold text-charcoal">Athirappilly Resort / Stay (2 Nights)</h3>
-            <p class="mt-1 text-sm font-bold text-marigold">Est. ~₹14,000 total</p>
-            <ul class="mt-2.5 space-y-1 text-xs text-stone-700">
-              <li>• <strong>Lead:</strong> Chandni &amp; Ravi finalizing resort/homestay along Athirappilly–Valparai stretch.</li>
-              <li>• <strong>Wishlist:</strong> Swimming pool, valley views &amp; campfire/music area.</li>
-              <li>• <strong>Checked options:</strong> Waterfall Tea packages &amp; Athirappilly riverside stays.</li>
+            <h2 class="mt-4 text-2xl font-extrabold text-emeraldDeep sm:text-3xl">
+              Finalised Trip Plan
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">
+              Dec 24 Night–Dec 30, 2026 • 4 Adults + Anaya (9) • Nexon + Rooftop Carrier • ~1,750 km North-to-South Loop.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs text-stone-700 sm:text-sm">
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-emeraldDeep">•</span>
+                <span><strong>Route &amp; Maps:</strong> Isha (6 AM) → Valparai → Athirappilly (2N) → Kochi &amp; Wedding → Houseboat → Jatayu, Temples &amp; Varkala.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-emeraldDeep">•</span>
+                <span><strong>Tools Inside:</strong> Collapsible Day-by-Day plan, 24 filtered on-route stops, stays tracker, rules &amp; saved checklist.</span>
+              </li>
             </ul>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <a href="https://waterfalltea.net/packages.php" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater border border-stone-200 hover:border-tealBackwater">Waterfall Tea ↗</a>
-              <a href="https://www.google.com/maps/search/Hotels/@10.2888782,76.5633388,16z" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater border border-stone-200 hover:border-tealBackwater">Athirappilly Hotels Map ↗</a>
-            </div>
           </div>
 
-          <!-- Stay 2: Kochi -->
-          <div class="rounded-2xl border-2 border-emeraldDeep/40 bg-emerald-50/40 p-5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Night 3 • Dec 27–28</span>
-              <span class="rounded-full bg-emeraldDeep px-2.5 py-0.5 text-xs font-semibold text-white">✅ Booked</span>
-            </div>
-            <h3 class="mt-1.5 text-base font-extrabold text-charcoal">Kochi Airbnb (Wedding Night Stay)</h3>
-            <p class="mt-1 text-sm font-bold text-emeraldDeep">₹3,000 total (Booked by Chandni)</p>
-            <ul class="mt-2.5 space-y-1 text-xs text-stone-700">
-              <li>• <strong>Dates:</strong> Check-in Dec 27 → Check-out Dec 28 (depart 9:00 AM for houseboat).</li>
-              <li>• <strong>Guests:</strong> 4 Adults + 1 Child (Anaya).</li>
-              <li>• <strong>Note:</strong> Used as freshen-up base before/after the 7:00 PM Thodupuzha wedding reception.</li>
-            </ul>
-            <div class="mt-3">
-              <a href="https://www.airbnb.co.in/rooms/1558027289828981044" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep px-3 py-1.5 text-xs font-semibold text-white hover:bg-tealBackwater transition">
-                View Booked Airbnb ↗
-              </a>
-            </div>
+          <div class="mt-7 flex items-center justify-between border-t border-stone-100 pt-4">
+            <span class="text-sm font-bold text-emeraldDeep group-hover:text-tealBackwater">
+              Open Finalised Itinerary
+            </span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emeraldDeep text-white transition group-hover:translate-x-1 group-hover:bg-tealBackwater">
+              →
+            </span>
           </div>
+        </button>
 
-          <!-- Stay 3: Alleppey Houseboat -->
-          <div class="rounded-2xl border-2 border-tealBackwater/60 bg-teal-50/50 p-5 md:col-span-2">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-tealBackwater">Night 4 • Dec 28–29 • Confirmed Voucher</span>
-                <h3 class="mt-1 text-lg font-extrabold text-charcoal">Grand Villa Houseboat — 2-BR Super Deluxe Private Boat</h3>
-              </div>
-              <span class="self-start sm:self-center rounded-full bg-tealBackwater px-3 py-1 text-xs font-bold text-white">✅ Booked &amp; Confirmed</span>
-            </div>
-            <div class="mt-4 grid gap-4 sm:grid-cols-3 text-xs text-stone-700">
-              <div class="rounded-xl bg-white/90 p-3.5 border border-teal-100">
-                <p class="font-bold text-tealBackwater uppercase tracking-wider mb-1.5">Timings &amp; Pier</p>
-                <p>• <strong>Check-in:</strong> Dec 28, 12:00 PM</p>
-                <p>• <strong>Check-out:</strong> Dec 29, 9:00 AM</p>
-                <p>• <strong>Pier:</strong> Kaippuzhamuttu (near Thanneermukkom Bund)</p>
-                <p>• <strong>Cruise:</strong> 12:00–5:30 PM &amp; 8:00–9:00 AM</p>
-              </div>
-              <div class="rounded-xl bg-white/90 p-3.5 border border-teal-100">
-                <p class="font-bold text-tealBackwater uppercase tracking-wider mb-1.5">Pricing &amp; Balance</p>
-                <p>• <strong>Confirmed Rate:</strong> ₹28,000 (₹27k in poll—verify exact)</p>
-                <p>• <strong>Advance Paid:</strong> ₹8k–₹9k paid by Chandni</p>
-                <p>• <strong>Balance:</strong> ₹19,000 due <em>before</em> cruise starts</p>
-                <p>• <strong>Verify:</strong> Child &gt;5 yrs policy (₹1,500) for Anaya</p>
-              </div>
-              <div class="rounded-xl bg-white/90 p-3.5 border border-teal-100">
-                <p class="font-bold text-tealBackwater uppercase tracking-wider mb-1.5">Amenities &amp; Contact</p>
-                <p>• 2 ensuite rooms, Wi-Fi, OTT TV, all meals</p>
-                <p>• <strong>AC:</strong> 7:00 PM – 7:00 AM (extra ₹1,000/hr)</p>
-                <p>• <strong>Contact:</strong> +91 9497002006</p>
-                <p>• <strong>Email:</strong> infograndvilla@gmail.com</p>
-              </div>
-            </div>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <a href="https://www.google.com/maps/search/?api=1&query=Kaippuzhamuttu,+Kumarakom,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-tealBackwater px-3 py-1.5 text-xs font-semibold text-white hover:bg-emeraldDeep transition">📍 Boarding Pier Map ↗</a>
-              <a href="https://www.instagram.com/grandvillahouseboat" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-tealBackwater border border-stone-200 hover:border-tealBackwater">Instagram Photos ↗</a>
-            </div>
-          </div>
-
-          <!-- Stay 4: Varkala -->
-          <div class="rounded-2xl border-2 border-amber-300/80 bg-amber-50/40 p-5 md:col-span-2">
-            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-marigold">Night 5 • Dec 29–30</span>
-                <h3 class="mt-1 text-base font-extrabold text-charcoal">Varkala Beach Stay — A-Frame Villa Shortlisted</h3>
-              </div>
-              <span class="self-start sm:self-center rounded-full bg-marigold px-2.5 py-0.5 text-xs font-semibold text-white">⏳ Pending Shiva's Check</span>
-            </div>
-            <div class="mt-2.5 grid gap-3 sm:grid-cols-2 text-xs text-stone-700">
-              <div>
-                <p>• <strong>Top Option:</strong> Varkala A-Frame Villa — host agreed to <strong>₹15,000 direct</strong> (Airbnb listed ₹15.5k + tax / blocked). Chandni approved—confirm payment/genuineness before transferring advance!</p>
-              </div>
-              <div>
-                <p>• <strong>Other Checked Options:</strong> Waiting on Shiva Raju's Varkala stay details; <strong>Calaila Boutique Stay</strong> (North Cliff) was also checked.</p>
-                <a href="https://maps.app.goo.gl/nHeyz3RHoZ3Sjje86" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater border border-stone-200 hover:border-tealBackwater">Calaila Boutique Stay Map ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Budget & GPay Split Estimator -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <h2 class="text-lg font-bold text-emeraldDeep">Trip Budget &amp; 4-Adult Split (Dec 12 Poll)</h2>
-        <p class="text-xs text-stone-500">Stays budget approved via group poll ("Live life King Size"). Log every payment in Ravi's <strong>GPay Group</strong> right away so nothing is forgotten!</p>
-
-        <div class="mt-4 grid gap-4 md:grid-cols-2">
-          <!-- Stays Breakdown -->
-          <div class="rounded-xl bg-sandBg p-4 border border-stone-200/70">
-            <h3 class="text-sm font-bold text-charcoal">Stays Breakdown (5 Nights • 4 Adults + Anaya)</h3>
-            <div class="mt-2.5 space-y-2 text-sm text-stone-700">
-              <div class="flex justify-between"><span>⏳ Athirappilly (2 nights)</span><span class="font-semibold">~₹14,000</span></div>
-              <div class="flex justify-between"><span>✅ Kochi Airbnb (1 night)</span><span class="font-semibold text-emeraldDeep">₹3,000</span></div>
-              <div class="flex justify-between"><span>✅ Alleppey Houseboat (1 night, w/ meals)</span><span class="font-semibold text-emeraldDeep">₹28,000</span></div>
-              <div class="flex justify-between"><span>⏳ Varkala Stay (1 night)</span><span class="font-semibold">~₹15,000</span></div>
-              <div class="pt-2 border-t border-stone-200 flex justify-between font-bold text-emeraldDeep">
-                <span>Total Stays (~₹15k / adult)</span>
-                <span>~₹60,000</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Full Trip + Transfers -->
-          <div class="rounded-xl bg-sandBg p-4 border border-stone-200/70">
-            <h3 class="text-sm font-bold text-charcoal">Full Trip Estimate + Transfers Logged</h3>
-            <div class="mt-2.5 space-y-1.5 text-sm text-stone-700">
-              <div class="flex justify-between"><span>Stays (5 nights)</span><span class="font-semibold">~₹58,000–₹60,000</span></div>
-              <div class="flex justify-between"><span>Fuel + Tolls (~1,750 km Nexon)</span><span class="font-semibold">~₹17,000–₹20,000</span></div>
-              <div class="flex justify-between"><span>Food &amp; Cafes (excl. boat meals)</span><span class="font-semibold">~₹15,000–₹20,000</span></div>
-              <div class="flex justify-between"><span>Tickets (Jatayu cable car, falls, etc.)</span><span class="font-semibold">~₹4,000–₹6,000</span></div>
-              <div class="pt-2 border-t border-stone-200 flex justify-between font-bold text-tealBackwater">
-                <span>Approx. Per Adult (÷ 4)</span>
-                <span>~₹23,500–₹26,500</span>
-              </div>
-            </div>
-            <div class="mt-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emeraldDeep">
-              <strong>💸 Advances Logged (Dec 12):</strong> Pranay transferred <strong>₹9,000 → Ravi</strong> &amp; <strong>₹6,000 → Chandni</strong> (₹15,000 total toward advances).
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 5: RULES & INTERACTIVE CHECKLIST                      -->
-    <!-- ========================================================= -->
-    <section id="tab-rules" class="tab-panel hidden space-y-6">
-      <!-- Critical 2026 Permits & Rules -->
-      <div class="grid gap-4 md:grid-cols-3">
-        <div class="rounded-2xl border-l-4 border-marigold bg-white p-5 shadow-sm border-y border-r border-stone-200/80">
-          <h3 class="text-sm font-extrabold text-marigold">1. TN Valparai e-Pass &amp; Forest Gate (Dec 25)</h3>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-stone-700 leading-relaxed">
-            <li>• Apply for free TN e-Pass for Ravi's Nexon at <a href="https://epass.tnega.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-tealBackwater underline">epass.tnega.org ↗</a> &amp; screenshot QR offline (Aliyar Checkpost).</li>
-            <li>• <strong>Malakkappara Gate:</strong> Last entry ~4:30 PM (target <strong>2:30–3:00 PM</strong>). Timed 2–3 hr transit slip; do not step out inside elephant zone.</li>
-            <li>• <strong>Zero Single-Use Plastic</strong> &amp; <strong>no fuel pumps for ~65 km</strong>—tank up in Pollachi/Valparai!</li>
-          </ul>
-        </div>
-
-        <div class="rounded-2xl border-l-4 border-tealBackwater bg-white p-5 shadow-sm border-y border-r border-stone-200/80">
-          <h3 class="text-sm font-extrabold text-tealBackwater">2. Grand Villa Houseboat Rules (Dec 28)</h3>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-stone-700 leading-relaxed">
-            <li>• <strong>Special Food Requests:</strong> Must inform before <strong>9:00 AM on Dec 28</strong> (+91 9497002006).</li>
-            <li>• <strong>Boarding:</strong> 12:00 PM sharp at Kaippuzhamuttu; balance cleared <strong>before cruise starts</strong> (Cash/Card; RuPay zero fee).</li>
-            <li>• <strong>Onboard:</strong> AC 7 PM–7 AM (extra ₹1k/hr), kitchen closes 10 PM, lobby open till 11 PM, alcohol OK, no smoking indoors.</li>
-          </ul>
-        </div>
-
-        <div class="rounded-2xl border-l-4 border-emeraldDeep bg-white p-5 shadow-sm border-y border-r border-stone-200/80">
-          <h3 class="text-sm font-extrabold text-emeraldDeep">3. Padmanabhaswamy Temple Rules (Dec 29)</h3>
-          <ul class="mt-2.5 space-y-1.5 text-xs text-stone-700 leading-relaxed">
-            <li>• <strong>Evening Darshan Slots:</strong> Strictly <strong>4:30–6:15 PM</strong> &amp; <strong>6:45–7:20 PM</strong> (closed midday!).</li>
-            <li>• <strong>Strict Dress Code:</strong> Men must wear <em>mundu/dhoti</em> (bare-chested, no shirts); women must wear saree, mundu, or salwar (wrap-around mundu available outside if in pants).</li>
-            <li>• <strong>Zero Electronics:</strong> Leave phones, cameras &amp; smartwatches locked in the car or cloakroom.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Interactive Persistent Checklist -->
-      <div class="rounded-2xl bg-white p-5 shadow-sm border border-stone-200/80 sm:p-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <!-- Card 2: Discussions Evolution -->
+        <button
+          type="button"
+          onclick="enterMode('evolution')"
+          class="group relative flex flex-col justify-between rounded-3xl border border-white/25 bg-white/10 p-6 text-left text-white shadow-2xl backdrop-blur-md transition duration-200 hover:-translate-y-1 hover:bg-white/15 hover:border-amber-300/70 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400 sm:p-8 cursor-pointer"
+        >
           <div>
-            <h2 class="text-lg font-bold text-emeraldDeep">Interactive Trip Checklist</h2>
-            <p class="text-xs text-stone-500">Saved locally in your browser. Completed bookings are pre-checked—tap any item to update.</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-marigold px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                🧭 Behind the Plan
+              </span>
+              <span class="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                Dec 8 → Dec 12
+              </span>
+            </div>
+            <h2 class="mt-4 text-2xl font-extrabold text-white sm:text-3xl">
+              Discussions Evolution
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-emerald-100">
+              Visual flow &amp; crisp before/after story of how WhatsApp chats, ChatGPT V1, and the Dec 11–12 group call shaped the trip.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs text-emerald-100/95 sm:text-sm">
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-amber-300">•</span>
+                <span><strong>4-Stage Flow:</strong> From Dec 8 wish-list &amp; V1 Kodai pushback to ₹28k houseboat lock and King-Size poll.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 text-amber-300">•</span>
+                <span><strong>5 Key Pivots:</strong> Why we dropped Kodai backtracking, beat ₹50k boat quotes, and added Azhimala &amp; Varkala.</span>
+              </li>
+            </ul>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="checklist-progress-text" class="text-sm font-bold text-tealBackwater">0% Done</span>
-            <button onclick="resetChecklist()" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer">
-              Reset Defaults
+
+          <div class="mt-7 flex items-center justify-between border-t border-white/15 pt-4">
+            <span class="text-sm font-bold text-amber-200 group-hover:text-white">
+              Explore Trip Evolution
+            </span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-marigold text-white transition group-hover:translate-x-1 group-hover:bg-amber-500">
+              →
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <footer class="mx-auto mt-10 max-w-5xl text-center text-xs text-emerald-200/75">
+      Built for Pranay, Ravi Teja, Chandni, Shiva Raju &amp; Anaya • Nexon + Rooftop Carrier
+    </footer>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APP SHELL (HIDDEN UNTIL MODE SELECTED)               -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep text-white shadow-md">
+      <div class="mx-auto max-w-6xl px-4 pt-3 pb-2.5 sm:px-6">
+        <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Left: Home + Title -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onclick="backToLanding()"
+                aria-label="Back to Home Landing Screen"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs font-semibold text-white hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 transition cursor-pointer"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Home</span>
+              </button>
+              <div class="min-w-0">
+                <h1 class="truncate text-base font-extrabold tracking-tight sm:text-xl">
+                  Ex-TWers Kerala Road Trip
+                </h1>
+                <p class="truncate text-[11px] text-amber-200">
+                  Dec 24–30, 2026 • 4 Adults + Anaya (9) • ~1,750 km
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 1-Click Mode Switch Pill + Copy WhatsApp -->
+          <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+            <div role="tablist" aria-label="App Mode Switch" class="inline-flex flex-1 rounded-xl bg-black/25 p-1 sm:flex-initial">
+              <button
+                type="button"
+                role="tab"
+                id="mode-pill-finalised"
+                onclick="enterMode('finalised')"
+                aria-selected="true"
+                class="flex-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer sm:flex-initial focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                Finalised Trip
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="mode-pill-evolution"
+                onclick="enterMode('evolution')"
+                aria-selected="false"
+                class="flex-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer sm:flex-initial focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              >
+                Discussions Evolution
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="copy-wa-btn"
+              onclick="copyWhatsAppSummary()"
+              class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-marigold px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-amber-600 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 transition cursor-pointer"
+            >
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy WhatsApp Summary</span>
             </button>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-stone-200">
-          <div id="checklist-progress-bar" class="h-full rounded-full bg-emeraldDeep transition-all duration-300" style="width: 0%"></div>
+        <!-- Horizontal Scrollable Sub-Tabs: Finalised Mode -->
+        <nav id="subtabs-finalised" aria-label="Finalised Trip Sections" class="no-scrollbar mt-2.5 -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0">
+          <button type="button" onclick="switchSubTab('overview')" data-subtab="overview" class="subtab-btn whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+            1. Overview
+          </button>
+          <button type="button" onclick="switchSubTab('daybyday')" data-subtab="daybyday" class="subtab-btn whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+            2. Day-by-Day Plan
+          </button>
+          <button type="button" onclick="switchSubTab('stops')" data-subtab="stops" class="subtab-btn whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+            3. On-Route Stops &amp; Detours
+          </button>
+          <button type="button" onclick="switchSubTab('stays')" data-subtab="stays" class="subtab-btn whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+            4. Stays, Rules &amp; Checklist
+          </button>
+        </nav>
+
+        <!-- Horizontal Scrollable Sub-Tabs: Evolution Mode -->
+        <nav id="subtabs-evolution" aria-label="Evolution Sections" class="hidden no-scrollbar mt-2.5 -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0">
+          <a href="#evo-flow" class="whitespace-nowrap rounded-xl bg-white px-3.5 py-1.5 text-xs font-semibold text-emeraldDeep shadow-sm sm:text-sm">
+            1. 4-Stage Visual Flow
+          </a>
+          <a href="#evo-pivots" class="whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-white/10 transition sm:text-sm">
+            2. Before / After Pivots
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+
+      <!-- ========================================================= -->
+      <!-- MODE 1: DISCUSSIONS EVOLUTION (#mode-evolution)           -->
+      <!-- ========================================================= -->
+      <section id="mode-evolution" class="hidden view-fade space-y-6">
+        <!-- Visual Flow Diagram -->
+        <div id="evo-flow" class="scroll-mt-32 rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span class="inline-block rounded-lg bg-marigold/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-marigold">
+                Trip Evolution Timeline
+              </span>
+              <h2 class="mt-1 text-lg font-extrabold text-emeraldDeep sm:text-xl">
+                How We Went From Wish-Lists to a Locked Loop
+              </h2>
+            </div>
+            <span class="text-xs font-medium text-stone-500">Dec 8 – Dec 12, 2026</span>
+          </div>
+
+          <!-- 4 Connected Stage Cards -->
+          <div class="mt-5 grid gap-3 lg:grid-cols-4 lg:gap-4">
+            <!-- Stage 1 -->
+            <div class="relative rounded-2xl border border-stone-200 bg-sandBg p-4">
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-emeraldDeep px-2.5 py-0.5 text-xs font-bold text-white">Stage 1 • Dec 8</span>
+                <span class="hidden lg:inline text-lg font-bold text-tealBackwater" aria-hidden="true">→</span>
+              </div>
+              <h3 class="mt-2.5 text-sm font-extrabold text-charcoal">Wish-List Ideas</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-600">
+                Crew dropped core picks: Valparai–Athirappilly, Alleppey Houseboat, Varkala, Azhimala, and Dec 27 Wedding.
+              </p>
+              <div class="mt-2 flex justify-center text-base font-bold text-tealBackwater lg:hidden" aria-hidden="true">↓</div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="relative rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-marigold px-2.5 py-0.5 text-xs font-bold text-white">Stage 2 • Dec 9</span>
+                <span class="hidden lg:inline text-lg font-bold text-tealBackwater" aria-hidden="true">→</span>
+              </div>
+              <h3 class="mt-2.5 text-sm font-extrabold text-charcoal">V1 Draft &amp; Reality Check</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-700">
+                ChatGPT Kodai/Palani/Guruvayur draft got pushed back over backtracking, peak crowds &amp; ₹50k boat quotes.
+              </p>
+              <div class="mt-2 flex justify-center text-base font-bold text-tealBackwater lg:hidden" aria-hidden="true">↓</div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="relative rounded-2xl border border-teal-200 bg-teal-50/60 p-4">
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-tealBackwater px-2.5 py-0.5 text-xs font-bold text-white">Stage 3 • Dec 9–10</span>
+                <span class="hidden lg:inline text-lg font-bold text-tealBackwater" aria-hidden="true">→</span>
+              </div>
+              <h3 class="mt-2.5 text-sm font-extrabold text-charcoal">Loop Fix &amp; Boat Booked</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-700">
+                Locked a zero-backtracking V2 loop; Chandni negotiated ₹28k Grand Villa 2-BR Houseboat.
+              </p>
+              <div class="mt-2 flex justify-center text-base font-bold text-tealBackwater lg:hidden" aria-hidden="true">↓</div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="relative rounded-2xl border-2 border-emeraldDeep/40 bg-emerald-50/70 p-4">
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-emeraldDeep px-2.5 py-0.5 text-xs font-bold text-white">Stage 4 • Dec 11–12</span>
+                <span class="text-xs font-bold text-emeraldDeep">✅ Locked</span>
+              </div>
+              <h3 class="mt-2.5 text-sm font-extrabold text-emeraldDeep">Group Call &amp; King-Size Lock</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-stone-700">
+                Added Isha 6 AM + Kochi beach + Varkala A-Frame; Dec 12 poll locked ~₹60k stays.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Checklist Groups -->
-        <div id="checklist-container" class="mt-5 grid gap-5 md:grid-cols-3"></div>
-      </div>
-    </section>
+        <!-- Expandable Before / After Pivot Cards -->
+        <div id="evo-pivots" class="scroll-mt-32 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200/80 bg-white px-5 py-4 shadow-sm">
+            <div>
+              <h2 class="text-lg font-extrabold text-emeraldDeep">5 Major Pivots (Before → After)</h2>
+              <p class="text-xs text-stone-500">Tap any card to expand what changed and why we picked the final plan.</p>
+            </div>
+            <button
+              type="button"
+              id="toggle-all-pivots-btn"
+              onclick="toggleAllPivots()"
+              class="rounded-xl border border-emeraldDeep/30 bg-emeraldDeep/10 px-3.5 py-2 text-xs font-bold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition cursor-pointer"
+            >
+              Expand All
+            </button>
+          </div>
 
-  </main>
+          <div id="pivots-container" class="space-y-3">
+            <!-- Pivot 1 -->
+            <article class="pivot-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onclick="togglePivotCard(this)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emeraldDeep text-xs font-extrabold text-white">1</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-charcoal sm:text-base">Start Timing &amp; First Leg</h3>
+                    <p class="truncate text-xs text-stone-500">Overnight to Kodai → Isha 6 AM + Valparai + 2N Athirappilly base</p>
+                  </div>
+                </div>
+                <svg class="accordion-chevron h-5 w-5 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pivot-body hidden border-t border-stone-100 px-5 py-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Before (V1 Draft)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Dec 24 overnight drive straight into heavy Kodai sightseeing with zero rest buffer.
+                    </p>
+                  </div>
+                  <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">After (Finalised)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Dec 24 night drive to Isha 6 AM → Valparai 40 hairpins → Athirappilly 2N recovery base.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
 
-  <footer class="mx-auto max-w-6xl px-4 pb-10 pt-4 text-center text-xs text-stone-400">
-    Ex-TWers Kerala Road Trip Planner • Dec 24–30, 2026 • Built for Pranay, Ravi Teja, Chandni, Shiva Raju &amp; Anaya
-  </footer>
+            <!-- Pivot 2 -->
+            <article class="pivot-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onclick="togglePivotCard(this)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emeraldDeep text-xs font-extrabold text-white">2</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-charcoal sm:text-base">Route Backtracking &amp; Crowds</h3>
+                    <p class="truncate text-xs text-stone-500">Zig-zag V1 loop → Clean North-to-South loop with zero repeated Kerala roads</p>
+                  </div>
+                </div>
+                <svg class="accordion-chevron h-5 w-5 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pivot-body hidden border-t border-stone-100 px-5 py-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Before (V1 Draft)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Pollachi → Kodai → Palani → Pollachi → Thodupuzha → Alleppey → Athirappilly → Guruvayur.
+                    </p>
+                  </div>
+                  <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">After (Finalised)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Clean North-to-South loop with zero repeated Kerala roads and fewer Christmas-week bottlenecks.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pivot 3 -->
+            <article class="pivot-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onclick="togglePivotCard(this)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-tealBackwater text-xs font-extrabold text-white">3</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-charcoal sm:text-base">Backwaters Price Shock</h3>
+                    <p class="truncate text-xs text-stone-500">₹50k+ Alleppey quotes → ₹28k Grand Villa 2-BR Houseboat booked</p>
+                  </div>
+                </div>
+                <svg class="accordion-chevron h-5 w-5 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pivot-body hidden border-t border-stone-100 px-5 py-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Before</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Peak December dates showed sold-out boats or ₹50,000+ Alleppey houseboat quotes.
+                    </p>
+                  </div>
+                  <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">After (Booked ✅)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Grand Villa 2-BR Super Deluxe Houseboat booked at ₹28k incl. meals, with ₹9k advance paid.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pivot 4 -->
+            <article class="pivot-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onclick="togglePivotCard(this)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-marigold text-xs font-extrabold text-white">4</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-charcoal sm:text-base">South Kerala &amp; Azhimala Priority</h3>
+                    <p class="truncate text-xs text-stone-500">Vagamon / skip south → Jatayu, Padmanabhaswamy, Azhimala &amp; Varkala</p>
+                  </div>
+                </div>
+                <svg class="accordion-chevron h-5 w-5 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pivot-body hidden border-t border-stone-100 px-5 py-4">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Before</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Vagamon was considered for Dec 29, while south Kerala was skipped to save drive hours.
+                    </p>
+                  </div>
+                  <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">After (Dec 11 Call)</p>
+                    <p class="mt-1 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      Dec 11 call added Jatayu, Padmanabhaswamy Temple, Pranay's #1 Azhimala Shiva &amp; Varkala.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pivot 5 -->
+            <article class="pivot-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onclick="togglePivotCard(this)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left hover:bg-stone-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emeraldDeep text-xs font-extrabold text-white">5</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-charcoal sm:text-base">How Stay Finalizing Evolved</h3>
+                    <p class="truncate text-xs text-stone-500">Kodai/Pollachi → Valparai/Kumarakom → Dec 12 "Live life King Size" ~₹60k lock</p>
+                  </div>
+                </div>
+                <svg class="accordion-chevron h-5 w-5 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="pivot-body hidden border-t border-stone-100 px-5 py-4">
+                <ul class="space-y-2 text-xs text-stone-700 list-disc pl-5 sm:text-sm">
+                  <li><strong>Early Shift:</strong> Dropped Kodai/Pollachi bases, then moved from 1N Valparai + Kumarakom to 2N Athirappilly + Kaippuzhamuttu.</li>
+                  <li><strong>Dec 11–12 Lock:</strong> Athirappilly 2N (~₹14k), Kochi Airbnb (₹3k ✅), Houseboat (₹28k ✅), and Varkala A-Frame (~₹15k).</li>
+                  <li><strong>King-Size Poll &amp; Split:</strong> Group poll locked ~₹60k stays (~₹15k/adult); GPay group active with ₹15k advances sent.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MODE 2: FINALISED TRIP (#mode-finalised)                  -->
+      <!-- ========================================================= -->
+      <section id="mode-finalised" class="hidden view-fade">
+
+        <!-- SUB-TAB 1: OVERVIEW -->
+        <div id="subtab-overview" class="subtab-panel space-y-6">
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Duration</p>
+              <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">6 Days / 5 Nights</p>
+              <p class="text-xs text-stone-500">+ Dec 24 overnight start</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Bookings Status</p>
+              <p class="mt-1 text-lg font-extrabold text-emeraldDeep sm:text-xl">2 Done • 2 Open</p>
+              <p class="text-xs text-stone-500">Kochi &amp; Houseboat locked</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-tealBackwater">Est. Loop Distance</p>
+              <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">~1,750 km</p>
+              <p class="text-xs text-stone-500">North-to-South loop</p>
+            </div>
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-marigold">Wedding Anchor</p>
+              <p class="mt-1 text-lg font-extrabold text-charcoal sm:text-xl">Dec 27 • 7:00 PM</p>
+              <p class="text-xs text-amber-800">Thodupuzha (stay Kochi)</p>
+            </div>
+          </div>
+
+          <!-- 3-Phase Route Flow -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">3-Phase Route Flow (North-to-South Loop)</h2>
+              <span class="text-xs font-medium text-tealBackwater">Hills → Waterfalls → Backwaters → Cliffs → Highway Home</span>
+            </div>
+
+            <div class="mt-4 grid gap-4 md:grid-cols-3">
+              <!-- Phase 1: North -->
+              <div class="rounded-xl border-l-4 border-emeraldDeep bg-emerald-50/50 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">North • Hills &amp; Falls (Dec 24–26)</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
+                  <li>1. Bangalore (Dec 24 Night Start)</li>
+                  <li>2. Isha Yoga Center, Coimbatore (6:00 AM)</li>
+                  <li>3. Valparai 40 Hairpins → Malakkappara</li>
+                  <li class="pt-1 text-xs font-bold text-emeraldDeep">Stay: Athirappilly Resort (Nights 1 &amp; 2)</li>
+                </ul>
+              </div>
+              <!-- Phase 2: Central -->
+              <div class="rounded-xl border-l-4 border-tealBackwater bg-teal-50/50 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-tealBackwater">Central • Wedding &amp; Boat (Dec 27–28)</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
+                  <li>4. Thumboormuzhi Butterfly Park &amp; Bridge</li>
+                  <li>5. Kochi Beach + 7 PM Thodupuzha Reception</li>
+                  <li>6. Kaippuzhamuttu → Grand Villa Houseboat</li>
+                  <li class="pt-1 text-xs font-bold text-tealBackwater">Stays: Kochi ✅ (N3) &amp; Houseboat ✅ (N4)</li>
+                </ul>
+              </div>
+              <!-- Phase 3: South + Return -->
+              <div class="rounded-xl border-l-4 border-marigold bg-amber-50/60 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-marigold">South &amp; Return • Temples &amp; Cliff (Dec 29–30)</p>
+                <ul class="mt-2.5 space-y-1.5 text-sm font-medium text-charcoal">
+                  <li>7. Jatayu Earth's Center (Chadayamangalam)</li>
+                  <li>8. Padmanabhaswamy + Azhimala Shiva (opt.)</li>
+                  <li>9. Varkala Beach → Madurai → Salem → Blr</li>
+                  <li class="pt-1 text-xs font-bold text-marigold">Stay: Varkala (N5) • Home Dec 30 Night</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full 6-Leg Route & Google Maps Table -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">Full 6-Leg Route &amp; Google Maps Table</h2>
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full min-w-[700px] border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-stone-200 bg-sandBg text-xs font-bold uppercase tracking-wider text-stone-600">
+                    <th class="rounded-tl-xl px-4 py-3">Date</th>
+                    <th class="px-4 py-3">Leg</th>
+                    <th class="px-4 py-3">Distance</th>
+                    <th class="px-4 py-3">Est. Drive</th>
+                    <th class="px-4 py-3">Stay Base</th>
+                    <th class="rounded-tr-xl px-4 py-3 text-right">Google Maps</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  <tr class="hover:bg-stone-50/80">
+                    <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 24–25</td>
+                    <td class="px-4 py-3">Bangalore → Isha → Valparai → Athirappilly</td>
+                    <td class="px-4 py-3">~555 km</td>
+                    <td class="px-4 py-3">~6.5h night + ~6.5h day</td>
+                    <td class="px-4 py-3 font-medium">Athirappilly (N1) ⏳</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Bengaluru,+Karnataka&destination=Athirappilly+Water+Falls,+Kerala&waypoints=Isha+Yoga+Center,+Coimbatore|Aliyar+Dam,+Tamil+Nadu|Valparai,+Tamil+Nadu|Malakkappara,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
+                        Open Route ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-stone-50/80">
+                    <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 26 (Sat)</td>
+                    <td class="px-4 py-3">Athirappilly Falls &amp; Resort Unwind</td>
+                    <td class="px-4 py-3">Local (~15 km)</td>
+                    <td class="px-4 py-3">Zero transit</td>
+                    <td class="px-4 py-3 font-medium">Athirappilly (N2) ⏳</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly+Water+Falls,+Kerala&destination=Vazhachal+Waterfalls,+Kerala&waypoints=Charpa+Falls,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
+                        Local Map ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="bg-amber-50/40 hover:bg-amber-50/70">
+                    <td class="px-4 py-3 font-semibold text-marigold">Dec 27 (Sun)</td>
+                    <td class="px-4 py-3 font-medium">Athirappilly → Kochi Beach → Thodupuzha <span class="text-xs font-bold text-marigold">(Wedding)</span></td>
+                    <td class="px-4 py-3">~180–200 km</td>
+                    <td class="px-4 py-3">~5–5.5 hrs</td>
+                    <td class="px-4 py-3 font-medium text-emeraldDeep">Kochi Airbnb (N3) ✅</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly,+Kerala&destination=Thodupuzha,+Kerala&waypoints=Thumboormuzhi+Hanging+Bridge,+Kerala|Cherai+Beach,+Kerala|Kochi,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-marigold/15 px-3 py-1.5 text-xs font-semibold text-marigold hover:bg-marigold hover:text-white transition">
+                        Open Route ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="bg-teal-50/40 hover:bg-teal-50/70">
+                    <td class="px-4 py-3 font-semibold text-tealBackwater">Dec 28 (Mon)</td>
+                    <td class="px-4 py-3 font-medium">Kochi → Kaippuzhamuttu (Grand Villa Houseboat)</td>
+                    <td class="px-4 py-3">~55–65 km</td>
+                    <td class="px-4 py-3">~1.5–2 hrs</td>
+                    <td class="px-4 py-3 font-medium text-emeraldDeep">Houseboat (N4) ✅</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Kochi,+Kerala&destination=Kaippuzhamuttu,+Kumarakom,+Kerala&waypoints=Thanneermukkom+Bund,+Kerala&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-tealBackwater/15 px-3 py-1.5 text-xs font-semibold text-tealBackwater hover:bg-tealBackwater hover:text-white transition">
+                        Open Route ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-stone-50/80">
+                    <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 29 (Tue)</td>
+                    <td class="px-4 py-3">Alleppey → Jatayu → Padmanabhaswamy → Varkala</td>
+                    <td class="px-4 py-3">~245–265 km</td>
+                    <td class="px-4 py-3">~6.5–7.5 hrs</td>
+                    <td class="px-4 py-3 font-medium">Varkala Beach (N5) ⏳</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Kaippuzhamuttu,+Kerala&destination=Varkala+Beach,+Kerala&waypoints=Jatayu+Earth's+Center,+Kerala|Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
+                        Open Route ↗
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-stone-50/80">
+                    <td class="px-4 py-3 font-semibold text-emeraldDeep">Dec 30 (Wed)</td>
+                    <td class="px-4 py-3">Varkala → Madurai → Dindigul → Salem → Bangalore</td>
+                    <td class="px-4 py-3">~685–730 km</td>
+                    <td class="px-4 py-3">~12–13.5 hrs</td>
+                    <td class="px-4 py-3 font-medium">Home (Bangalore)</td>
+                    <td class="px-4 py-3 text-right">
+                      <a href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Thenmala,+Kerala|Tenkasi,+Tamil+Nadu|Madurai,+Tamil+Nadu|Dindigul,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep/10 px-3 py-1.5 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
+                        Open Route ↗
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-xs text-stone-500">
+              *Holiday-week traffic can add buffer time—check live Maps before leaving each stay.
+            </p>
+          </div>
+
+          <!-- Group Vibe Match -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">Group Vibe Match</h2>
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-3.5">
+                <p class="font-bold text-emeraldDeep">Pranay</p>
+                <p class="mt-1 text-xs text-stone-600">Valparai–Athirappilly drive, Varkala cliff, Jatayu, pool reel &amp; Azhimala Shiva Temple option.</p>
+              </div>
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-3.5">
+                <p class="font-bold text-emeraldDeep">Chandni</p>
+                <p class="mt-1 text-xs text-stone-600">Overnight Super Deluxe houseboat, waterfalls, campfire jamming &amp; reel-worthy beaches.</p>
+              </div>
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-3.5">
+                <p class="font-bold text-emeraldDeep">Ravi Teja</p>
+                <p class="mt-1 text-xs text-stone-600">Nexon + carrier road trip with golden-hour spots at Isha, falls, backwaters &amp; Varkala.</p>
+              </div>
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-3.5">
+                <p class="font-bold text-emeraldDeep">Shiva Raju</p>
+                <p class="mt-1 text-xs text-stone-600">Overnight playlists, 40 hairpins, rainforest drive &amp; "Live in the Moment" boat chill.</p>
+              </div>
+              <div class="rounded-xl border border-amber-200/80 bg-amber-50 p-3.5">
+                <p class="font-bold text-marigold">Anaya (9 yrs)</p>
+                <p class="mt-1 text-xs text-amber-900">Resort pool, Nilgiri Tahr, Butterfly Park, boat cruise, Jatayu cable car &amp; <em>Roar</em> sing-alongs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: DAY-BY-DAY PLAN -->
+        <div id="subtab-daybyday" class="subtab-panel hidden space-y-5">
+          <!-- Day Filter Pills + Expand/Collapse All -->
+          <div class="flex flex-col gap-3 rounded-2xl border border-stone-200/80 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="mr-1 text-xs font-bold uppercase tracking-wider text-stone-500">Day:</span>
+              <button type="button" onclick="filterDays('all')" data-day-filter="all" class="day-filter-btn rounded-xl bg-emeraldDeep px-3 py-1.5 text-xs font-semibold text-white transition cursor-pointer">All Days</button>
+              <button type="button" onclick="filterDays('1')" data-day-filter="1" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 24–25</button>
+              <button type="button" onclick="filterDays('2')" data-day-filter="2" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 26</button>
+              <button type="button" onclick="filterDays('3')" data-day-filter="3" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 27</button>
+              <button type="button" onclick="filterDays('4')" data-day-filter="4" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 28</button>
+              <button type="button" onclick="filterDays('5')" data-day-filter="5" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 29</button>
+              <button type="button" onclick="filterDays('6')" data-day-filter="6" class="day-filter-btn rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200 transition cursor-pointer">Dec 30</button>
+            </div>
+            <button
+              type="button"
+              id="toggle-all-days-btn"
+              onclick="toggleAllDays()"
+              class="self-start rounded-xl border border-emeraldDeep/30 bg-emeraldDeep/10 px-3.5 py-1.5 text-xs font-bold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition cursor-pointer sm:self-auto shrink-0"
+            >
+              Expand All
+            </button>
+          </div>
+
+          <!-- Collapsible Day Cards (Collapsed by Default) -->
+          <div id="day-cards-container" class="space-y-3.5">
+
+            <!-- Day 1: Dec 24 Night–Dec 25 -->
+            <article data-day="1" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 1 • DEC 24 NIGHT – DEC 25</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Bangalore → Isha Yoga Center → Valparai → Athirappilly</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">~555 km total • Stay: Athirappilly Resort (Night 1 of 2 ⏳)</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Bengaluru,+Karnataka&destination=Athirappilly+Water+Falls,+Kerala&waypoints=Isha+Yoga+Center,+Coimbatore|Aliyar+Dam,+Tamil+Nadu|Valparai,+Tamil+Nadu|Malakkappara,+Kerala&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
+                <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  <strong>⏰ Malakkappara 4:30 PM Cutoff Alert:</strong> Forest gate stops entry around 4:30 PM (hard close 6 PM). Leave Isha at <strong>9:00 AM sharp</strong> and tank up fuel in Pollachi/Valparai!
+                </div>
+                <ul class="mt-3.5 space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>Dec 24 Night (~10:30–11:00 PM):</strong> Leave Bangalore via NH 44 (Hosur–Salem–Coimbatore bypass) and rotate drivers.</li>
+                  <li><strong>6:00–9:00 AM (Isha Yoga Center):</strong> Reach as gates open at 6 AM for Adiyogi dawn views, freshening up &amp; breakfast.</li>
+                  <li><strong>9:00 AM–1:30 PM (Valparai Ghat):</strong> Scan TN e-Pass at Aliyar, quick stops at Aliyar Dam, Monkey Falls &amp; Loam's View Point; lunch in Valparai.</li>
+                  <li><strong>2:00–5:30 PM (Malakkappara → Athirappilly):</strong> Pass Sholayar Dam, enter Malakkappara before 3:30 PM, and reach Athirappilly resort by evening.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins:</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Isha+Yoga+Center,+Coimbatore" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Isha Yoga Center ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Aliyar+Dam,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Aliyar Dam ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Monkey+Falls,+Valparai" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Monkey Falls ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Loams+View+Point,+Valparai" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Loam's View Point ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Upper+Sholayar+Dam,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Sholayar Dam ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Malakkappara,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Malakkappara ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 2: Dec 26 -->
+            <article data-day="2" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-0.5 text-xs font-bold text-tealBackwater">DAY 2 • SAT, DEC 26 • ZERO TRANSIT</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly Waterfalls &amp; Resort Unwind</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">Zero transit (~15 km local) • Stay: Athirappilly Resort (Night 2 of 2 ⏳)</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly+Water+Falls,+Kerala&destination=Vazhachal+Waterfalls,+Kerala&waypoints=Charpa+Falls,+Kerala&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-tealBackwater px-3.5 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
+                <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>8:30–11:30 AM (Athirappilly Falls):</strong> Beat tour buses early (opens 8 AM); walk upper deck and trek to base with grippy sandals.</li>
+                  <li><strong>11:30 AM–1:00 PM (Optional Falls):</strong> Quick loop to Charpa Falls &amp; Vazhachal Waterfalls (same entry ticket covers both).</li>
+                  <li><strong>Afternoon &amp; Night ("Aaram Se"):</strong> Zero packing! Enjoy resort pool (Pranay's pool reel!), valley views, jamming &amp; campfire.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins:</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Athirappilly+Water+Falls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Athirappilly Waterfalls ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Charpa+Falls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Charpa Falls ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Vazhachal+Waterfalls,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Vazhachal Falls ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 3: Dec 27 Wedding -->
+            <article data-day="3" class="day-card rounded-2xl border-2 border-amber-300/80 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-amber-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-marigold/15 px-2.5 py-0.5 text-xs font-bold text-marigold">DAY 3 • SUN, DEC 27 • WEDDING RECEPTION</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly → Butterfly Park → Kochi Beach → Thodupuzha</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">~180–200 km • Stay: Kochi Airbnb (₹3,000 ✅ Booked)</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly,+Kerala&destination=Thodupuzha,+Kerala&waypoints=Thumboormuzhi+Hanging+Bridge,+Kerala|Cherai+Beach,+Kerala|Kochi,+Kerala&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-marigold px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-600 transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-amber-100 px-4 pb-5 pt-4 sm:px-5">
+                <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  <strong>💡 Smart Timing Tip:</strong> Cherai Beach is much quicker than Fort Kochi on Dec 27. Reach Kochi Airbnb by <strong>3:00–3:30 PM</strong> so you can leave by <strong>5:15 PM</strong> for Thodupuzha (~1.5 hrs).
+                </div>
+                <ul class="mt-3.5 space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>8:30–10:15 AM (Butterfly Park):</strong> Visit Thumboormuzhi Butterfly Park &amp; Hanging Bridge (Anaya's favourite!) plus Ezhattumugham walk.</li>
+                  <li><strong>11:30 AM–2:15 PM (Kochi Beach &amp; Lunch):</strong> Relax at Cherai Beach (or Kuzhuppilly / Fort Kochi) for breezy photos and Kerala lunch.</li>
+                  <li><strong>3:15–5:15 PM (Check-in):</strong> Check into booked Kochi Airbnb (₹3,000), freshen up, and dress up for the reception.</li>
+                  <li><strong>7:00 PM (Reception):</strong> Attend Mariya's wedding reception &amp; dinner in Thodupuzha, then return to Kochi Airbnb.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins:</span>
+                  <a href="https://maps.app.goo.gl/EyGT3qByCVa25NJY8" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Thumboormuzhi Hanging Bridge ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Thumboormuzhi+Butterfly+Park,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Butterfly Park ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Cherai+Beach,+Kochi,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Cherai Beach ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Fort+Kochi+Beach,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Fort Kochi (Alt.) ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Thodupuzha,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Thodupuzha ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 4: Dec 28 Houseboat -->
+            <article data-day="4" class="day-card rounded-2xl border-2 border-tealBackwater/40 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-teal-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-tealBackwater transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-0.5 text-xs font-bold text-tealBackwater">DAY 4 • MON, DEC 28 • HOUSEBOAT BOOKED ✅</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Kochi → Alleppey Grand Villa Super Deluxe Houseboat</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">~55–65 km (~1.5–2 hrs) • Boarding: Kaippuzhamuttu (Night 4 ✅)</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Kochi,+Kerala&destination=Kaippuzhamuttu,+Kumarakom,+Kerala&waypoints=Thanneermukkom+Bund,+Kerala&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-tealBackwater px-3.5 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-tealBackwater">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-teal-100 px-4 pb-5 pt-4 sm:px-5">
+                <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>Before 9:00 AM:</strong> Call Grand Villa (+91 9497002006) to confirm special veg/kid meal preferences.</li>
+                  <li><strong>9:00 AM Drive:</strong> Leave Kochi for Kaippuzhamuttu (near Thanneermukkom Bund); quick photo stop at Maravanthuruthu if early.</li>
+                  <li><strong>12:00 PM Boarding:</strong> Clear balance before cruise starts; settle into private 2-BR Super Deluxe boat (Wi-Fi, OTT TV, ensuite baths).</li>
+                  <li><strong>12:00–5:30 PM Cruise:</strong> Sail Puthen Kayal → Cheeppunkal → Kumarakom → Pathiramanal Island → Thanneermukkom Bund → Vechoorkayal.</li>
+                  <li><strong>Evening &amp; Morning Cruise:</strong> Halts at 5:30 PM; AC 7 PM–7 AM; dinner before 10 PM; 8:00–9:00 AM sunrise cruise before 9 AM checkout.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins:</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Kaippuzhamuttu,+Kumarakom,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Kaippuzhamuttu Jetty ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Thanneermukkom+Bund,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Thanneermukkom Bund ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Pathiramanal+Island,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Pathiramanal Island ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 5: Dec 29 Jatayu + Temples + Varkala -->
+            <article data-day="5" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 5 • TUE, DEC 29 • SOUTH KERALA HIGHLIGHT</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Alleppey → Jatayu → Padmanabhaswamy → Azhimala → Varkala</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">~245–265 km (~6.5–7.5 hrs) • Stay: Varkala Beach (Night 5 ⏳)</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Kaippuzhamuttu,+Kerala&destination=Varkala+Beach,+Kerala&waypoints=Jatayu+Earth's+Center,+Kerala|Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emeraldDeep">
+                  <strong>🛕 Dress Code &amp; Azhimala Timing Tip:</strong> Padmanabhaswamy evening slots are <strong>4:30–6:15 PM</strong> &amp; <strong>6:45–7:20 PM</strong> (strict mundu/saree, zero phones). Do 4:30 PM darshan then dash 22 km south to Azhimala (open till 7:30 PM)—or Azhimala at 4 PM → 6:45 PM darshan!
+                </div>
+                <ul class="mt-3.5 space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>8:00–9:00 AM (Boat Checkout):</strong> Final backwater sunrise cruise &amp; breakfast; checkout sharply at 9 AM from Kaippuzhamuttu.</li>
+                  <li><strong>9:00 AM–2:45 PM (Jatayu + Lunch):</strong> Drive ~125 km south to Jatayu Earth's Center for Swiss cable car &amp; bird sculpture, plus lunch on MC Road.</li>
+                  <li><strong>2:45–6:30 PM (TVM Temples):</strong> 4:30 PM darshan at Sree Padmanabhaswamy Temple + optional cliffside Azhimala Shiva Temple (Pranay's #1!).</li>
+                  <li><strong>7:30–8:30 PM (Varkala Beach):</strong> Drive north (~45 km) to Varkala stay for cliffside dinner and Arabian Sea waves.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins:</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Jatayu+Earth's+Center,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Jatayu Earth's Center ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Padmanabhaswamy Temple ↗</a>
+                  <a href="https://maps.app.goo.gl/BJNqwujH7u5uSSAA9" target="_blank" rel="noopener noreferrer" class="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-marigold hover:bg-marigold hover:text-white">⭐ Azhimala Shiva Temple ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Varkala+Beach,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Varkala Beach ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Day 6: Dec 30 Return -->
+            <article data-day="6" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
+              <div
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                onclick="toggleDayCard(this)"
+                onkeydown="handleCardHeaderKey(event, this)"
+                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 6 • WED, DEC 30 • RETURN HOME</span>
+                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Varkala → Madurai → Dindigul → Salem → Bangalore</h3>
+                  <p class="mt-0.5 text-xs font-medium text-stone-500">~685–730 km (~12–13.5 hrs) • Option A Thenmala vs Option B Nagercoil</p>
+                </div>
+                <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Thenmala,+Kerala|Tenkasi,+Tamil+Nadu|Madurai,+Tamil+Nadu|Dindigul,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
+                  >
+                    Open Route in Maps ↗
+                  </a>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                    <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
+                <ul class="space-y-2 text-sm text-stone-700 list-disc pl-5">
+                  <li><strong>6:00–7:00 AM (Cliff Sunrise):</strong> Quick coffee &amp; sunrise walk on Varkala cliff; pack rooftop carrier and roll out by 7:00–7:30 AM.</li>
+                  <li><strong>Option A — Thenmala Scenic (~685 km):</strong> Varkala → Punalur → Thenmala/Aryankavu Pass → Tenkasi → Madurai → Dindigul → Salem → Blr.</li>
+                  <li><strong>Option B — Nagercoil Highway (~730 km):</strong> Varkala → Trivandrum Bypass → Nagercoil → Tirunelveli → Madurai → Dindigul → Salem → Blr.</li>
+                  <li><strong>Food &amp; Arrival:</strong> Breakfast near Tenkasi/Tirunelveli, Dindigul Biryani lunch (~2 PM), Salem coffee; reach Bangalore 8:00–9:30 PM.</li>
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
+                  <span class="self-center text-xs font-semibold text-stone-400">Pins &amp; Alt:</span>
+                  <a href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Nagercoil,+Tamil+Nadu|Tirunelveli,+Tamil+Nadu|Madurai,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving" target="_blank" rel="noopener noreferrer" class="rounded-full border border-emeraldDeep/20 bg-emeraldDeep/10 px-3 py-1 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white">🛣️ Option B: Nagercoil NH 44 ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Varkala+North+Cliff,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Varkala North Cliff ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Thenmala,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Thenmala Pass ↗</a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Dindigul,+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="rounded-full border border-stone-200 bg-sandBg px-3 py-1 text-xs font-medium text-tealBackwater hover:border-tealBackwater">Dindigul ↗</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: ON-ROUTE STOPS & DETOURS -->
+        <div id="subtab-stops" class="subtab-panel hidden space-y-5">
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emeraldDeep sm:text-xl">On-Route Stops &amp; Mini-Detours</h2>
+                <p class="text-xs text-stone-500">Filter all 24 curated spots by trip day, detour time, or crew vibe.</p>
+              </div>
+              <span id="stops-count" class="text-xs font-bold text-tealBackwater">Showing 24 stops</span>
+            </div>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <label for="stop-day-select" class="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">Filter by Day</label>
+                <select id="stop-day-select" onchange="renderStops()" class="w-full rounded-xl border border-stone-300 bg-sandBg px-3.5 py-2 text-sm font-medium text-charcoal focus:border-emeraldDeep focus:outline-none">
+                  <option value="all">All Days (Dec 24–30)</option>
+                  <option value="1">Dec 24–25: Isha → Valparai → Athirappilly</option>
+                  <option value="2">Dec 26: Athirappilly Local</option>
+                  <option value="3">Dec 27: Athirappilly → Kochi → Thodupuzha</option>
+                  <option value="4">Dec 28: Kochi → Alleppey Houseboat</option>
+                  <option value="5">Dec 29: Alleppey → Jatayu → TVM → Varkala</option>
+                  <option value="6">Dec 30: Varkala → Bangalore Return</option>
+                </select>
+              </div>
+              <div>
+                <label for="stop-type-select" class="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">Filter by Detour / Vibe</label>
+                <select id="stop-type-select" onchange="renderStops()" class="w-full rounded-xl border border-stone-300 bg-sandBg px-3.5 py-2 text-sm font-medium text-charcoal focus:border-emeraldDeep focus:outline-none">
+                  <option value="all">All Types &amp; Vibes</option>
+                  <option value="on-route">Right On-Route (0 min detour)</option>
+                  <option value="quick">Quick Detour (≤ 20 min)</option>
+                  <option value="scenic">Scenic Detour (25–45 min)</option>
+                  <option value="kid">Kid / Anaya Friendly</option>
+                  <option value="photo">Reels &amp; Photo Spot</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="stops-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+
+        <!-- SUB-TAB 4: STAYS, RULES & CHECKLIST -->
+        <div id="subtab-stays" class="subtab-panel hidden space-y-6">
+          <!-- Live Booking Tracker -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-1 text-xs font-bold text-emeraldDeep">LIVE BOOKING TRACKER</span>
+                <h2 class="mt-1.5 text-lg font-bold text-emeraldDeep sm:text-xl">Stays Status (5 Nights • Dec 25–30)</h2>
+              </div>
+              <span class="text-xs font-semibold text-stone-500">Expenses tracked in Ravi's <strong>GPay Group</strong></span>
+            </div>
+
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <!-- Stay 1: Athirappilly -->
+              <div class="rounded-2xl border-2 border-amber-300/80 bg-amber-50/40 p-5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-marigold">Nights 1 &amp; 2 • Dec 25–27</span>
+                  <span class="rounded-full bg-marigold px-2.5 py-0.5 text-xs font-semibold text-white">⏳ Pending</span>
+                </div>
+                <h3 class="mt-1.5 text-base font-extrabold text-charcoal">Athirappilly Resort / Stay (2 Nights)</h3>
+                <p class="mt-1 text-sm font-bold text-marigold">Est. ~₹14,000 total</p>
+                <ul class="mt-2.5 space-y-1 text-xs text-stone-700">
+                  <li>• <strong>Lead:</strong> Chandni &amp; Ravi finalising resort along Athirappilly–Valparai stretch.</li>
+                  <li>• <strong>Wishlist:</strong> Swimming pool, valley views &amp; campfire/music area.</li>
+                  <li>• <strong>Checked:</strong> Waterfall Tea packages &amp; Athirappilly riverside stays.</li>
+                </ul>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://waterfalltea.net/packages.php" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater hover:border-tealBackwater">Waterfall Tea ↗</a>
+                  <a href="https://www.google.com/maps/search/Hotels/@10.2888782,76.5633388,16z" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater hover:border-tealBackwater">Athirappilly Hotels Map ↗</a>
+                </div>
+              </div>
+
+              <!-- Stay 2: Kochi -->
+              <div class="rounded-2xl border-2 border-emeraldDeep/40 bg-emerald-50/40 p-5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep">Night 3 • Dec 27–28</span>
+                  <span class="rounded-full bg-emeraldDeep px-2.5 py-0.5 text-xs font-semibold text-white">✅ Booked</span>
+                </div>
+                <h3 class="mt-1.5 text-base font-extrabold text-charcoal">Kochi Airbnb (Wedding Night Stay)</h3>
+                <p class="mt-1 text-sm font-bold text-emeraldDeep">₹3,000 total (Booked by Chandni)</p>
+                <ul class="mt-2.5 space-y-1 text-xs text-stone-700">
+                  <li>• <strong>Dates:</strong> Check-in Dec 27 → Check-out Dec 28 (leave 9:00 AM for boat).</li>
+                  <li>• <strong>Guests:</strong> 4 Adults + 1 Child (Anaya).</li>
+                  <li>• <strong>Use:</strong> Freshen-up base before &amp; after 7:00 PM Thodupuzha reception.</li>
+                </ul>
+                <div class="mt-3">
+                  <a href="https://www.airbnb.co.in/rooms/1558027289828981044" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-emeraldDeep px-3 py-1.5 text-xs font-semibold text-white hover:bg-tealBackwater transition">
+                    View Booked Airbnb ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Stay 3: Grand Villa Houseboat -->
+              <div class="rounded-2xl border-2 border-tealBackwater/60 bg-teal-50/50 p-5 md:col-span-2">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-tealBackwater">Night 4 • Dec 28–29 • Confirmed Voucher</span>
+                    <h3 class="mt-1 text-lg font-extrabold text-charcoal">Grand Villa Houseboat — 2-BR Super Deluxe Private Boat</h3>
+                  </div>
+                  <span class="self-start rounded-full bg-tealBackwater px-3 py-1 text-xs font-bold text-white sm:self-center">✅ Booked &amp; Confirmed</span>
+                </div>
+                <div class="mt-4 grid gap-4 text-xs text-stone-700 sm:grid-cols-3">
+                  <div class="rounded-xl border border-teal-100 bg-white/90 p-3.5">
+                    <p class="mb-1.5 font-bold uppercase tracking-wider text-tealBackwater">Timings &amp; Pier</p>
+                    <p>• <strong>Check-in:</strong> Dec 28, 12:00 PM</p>
+                    <p>• <strong>Check-out:</strong> Dec 29, 9:00 AM</p>
+                    <p>• <strong>Pier:</strong> Kaippuzhamuttu (near Thanneermukkom Bund)</p>
+                    <p>• <strong>Cruise:</strong> 12:00–5:30 PM &amp; 8:00–9:00 AM</p>
+                  </div>
+                  <div class="rounded-xl border border-teal-100 bg-white/90 p-3.5">
+                    <p class="mb-1.5 font-bold uppercase tracking-wider text-tealBackwater">Pricing &amp; Balance</p>
+                    <p>• <strong>Confirmed Rate:</strong> ₹28,000 (₹27k in poll—verify)</p>
+                    <p>• <strong>Advance Paid:</strong> ₹8k–₹9k paid by Chandni</p>
+                    <p>• <strong>Balance:</strong> ₹19,000 due <em>before</em> cruise starts</p>
+                    <p>• <strong>Verify:</strong> Child &gt;5 yrs policy (₹1,500) for Anaya</p>
+                  </div>
+                  <div class="rounded-xl border border-teal-100 bg-white/90 p-3.5">
+                    <p class="mb-1.5 font-bold uppercase tracking-wider text-tealBackwater">Amenities &amp; Contact</p>
+                    <p>• 2 ensuite rooms, Wi-Fi, OTT TV, all meals</p>
+                    <p>• <strong>AC:</strong> 7:00 PM – 7:00 AM (extra ₹1,000/hr)</p>
+                    <p>• <strong>Phone:</strong> +91 9497002006</p>
+                    <p>• <strong>Email:</strong> infograndvilla@gmail.com</p>
+                  </div>
+                </div>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Kaippuzhamuttu,+Kumarakom,+Kerala" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-tealBackwater px-3 py-1.5 text-xs font-semibold text-white hover:bg-emeraldDeep transition">📍 Boarding Pier Map ↗</a>
+                  <a href="https://www.instagram.com/grandvillahouseboat" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-tealBackwater hover:border-tealBackwater">Instagram Photos ↗</a>
+                </div>
+              </div>
+
+              <!-- Stay 4: Varkala A-Frame -->
+              <div class="rounded-2xl border-2 border-amber-300/80 bg-amber-50/40 p-5 md:col-span-2">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-marigold">Night 5 • Dec 29–30</span>
+                    <h3 class="mt-1 text-base font-extrabold text-charcoal">Varkala Beach Stay — A-Frame Villa Shortlisted</h3>
+                  </div>
+                  <span class="self-start rounded-full bg-marigold px-2.5 py-0.5 text-xs font-semibold text-white sm:self-center">⏳ Pending Shiva's Check</span>
+                </div>
+                <div class="mt-2.5 grid gap-3 text-xs text-stone-700 sm:grid-cols-2">
+                  <div>
+                    <p>• <strong>Top Option:</strong> Varkala A-Frame Villa at <strong>₹15,000 direct</strong> (Airbnb ₹15.5k + tax). Chandni approved—verify genuineness before advance!</p>
+                  </div>
+                  <div>
+                    <p>• <strong>Other Checked:</strong> Waiting on Shiva Raju's Varkala stay options; <strong>Calaila Boutique Stay</strong> (North Cliff) also checked.</p>
+                    <a href="https://maps.app.goo.gl/nHeyz3RHoZ3Sjje86" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-xs font-semibold text-tealBackwater hover:border-tealBackwater">Calaila Boutique Stay Map ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Adult Split Budget & Dec 12 Transfers -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <h2 class="text-lg font-bold text-emeraldDeep">4-Adult Split Budget &amp; Dec 12 Transfers</h2>
+            <p class="text-xs text-stone-500">Approved via "Live life King Size" poll. Log every payment in Ravi's <strong>GPay Group</strong> right away!</p>
+
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-4">
+                <h3 class="text-sm font-bold text-charcoal">Stays Breakdown (5 Nights • 4 Adults + Anaya)</h3>
+                <div class="mt-2.5 space-y-2 text-sm text-stone-700">
+                  <div class="flex justify-between"><span>⏳ Athirappilly (2 nights)</span><span class="font-semibold">~₹14,000</span></div>
+                  <div class="flex justify-between"><span>✅ Kochi Airbnb (1 night)</span><span class="font-semibold text-emeraldDeep">₹3,000</span></div>
+                  <div class="flex justify-between"><span>✅ Alleppey Houseboat (1 night, w/ meals)</span><span class="font-semibold text-emeraldDeep">₹28,000</span></div>
+                  <div class="flex justify-between"><span>⏳ Varkala A-Frame / Stay (1 night)</span><span class="font-semibold">~₹15,000</span></div>
+                  <div class="flex justify-between border-t border-stone-200 pt-2 font-bold text-emeraldDeep">
+                    <span>Total Stays (~₹15k / adult)</span>
+                    <span>~₹60,000</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-stone-200/70 bg-sandBg p-4">
+                <h3 class="text-sm font-bold text-charcoal">Full Trip Estimate + Transfers Logged</h3>
+                <div class="mt-2.5 space-y-1.5 text-sm text-stone-700">
+                  <div class="flex justify-between"><span>Stays (5 nights)</span><span class="font-semibold">~₹58,000–₹60,000</span></div>
+                  <div class="flex justify-between"><span>Fuel + Tolls (~1,750 km Nexon)</span><span class="font-semibold">~₹17,000–₹20,000</span></div>
+                  <div class="flex justify-between"><span>Food &amp; Cafes (excl. boat meals)</span><span class="font-semibold">~₹15,000–₹20,000</span></div>
+                  <div class="flex justify-between"><span>Tickets (Jatayu cable car, falls, etc.)</span><span class="font-semibold">~₹4,000–₹6,000</span></div>
+                  <div class="flex justify-between border-t border-stone-200 pt-2 font-bold text-tealBackwater">
+                    <span>Approx. Per Adult (÷ 4)</span>
+                    <span>~₹23,500–₹26,500</span>
+                  </div>
+                </div>
+                <div class="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emeraldDeep">
+                  <strong>💸 Dec 12 Transfers:</strong> Pranay sent <strong>₹9k → Ravi</strong> &amp; <strong>₹6k → Chandni</strong> (₹15k advances logged).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Essential 2026 Rules Cards -->
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border-y border-r border-l-4 border-stone-200/80 border-l-marigold bg-white p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-marigold">1. TN Valparai e-Pass &amp; Malakkappara Gate</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-stone-700">
+                <li>• Get free TN e-Pass at <a href="https://epass.tnega.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-tealBackwater underline">epass.tnega.org ↗</a> &amp; save QR offline for Aliyar Checkpost.</li>
+                <li>• <strong>Malakkappara Gate:</strong> Last entry ~4:30 PM (target 2:30–3:00 PM); timed transit slip, stay inside car.</li>
+                <li>• Zero single-use plastic &amp; no fuel pumps for ~65 km—tank up in Pollachi/Valparai!</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-y border-r border-l-4 border-stone-200/80 border-l-tealBackwater bg-white p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-tealBackwater">2. Grand Villa Houseboat Rules</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-stone-700">
+                <li>• <strong>Meal Prefs:</strong> Inform special food requests before <strong>9:00 AM on Dec 28</strong> (+91 9497002006).</li>
+                <li>• <strong>Boarding &amp; Balance:</strong> 12 PM sharp at Kaippuzhamuttu; clear ₹19k balance before cruise starts.</li>
+                <li>• <strong>Onboard:</strong> AC 7 PM–7 AM (extra ₹1k/hr), kitchen closes 10 PM, lobby 11 PM, alcohol OK, no indoor smoking.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-y border-r border-l-4 border-stone-200/80 border-l-emeraldDeep bg-white p-5 shadow-sm">
+              <h3 class="text-sm font-extrabold text-emeraldDeep">3. Padmanabhaswamy Dress &amp; Electronics</h3>
+              <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-stone-700">
+                <li>• <strong>Evening Darshan:</strong> Strictly <strong>4:30–6:15 PM</strong> &amp; <strong>6:45–7:20 PM</strong> (closed midday).</li>
+                <li>• <strong>Dress Code:</strong> Men in <em>mundu/dhoti</em> (bare-chested); women in saree, mundu, or salwar.</li>
+                <li>• <strong>Zero Electronics:</strong> Leave phones, cameras &amp; smartwatches locked in car or cloakroom.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Persistent Checklist -->
+          <div class="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-sm sm:p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-emeraldDeep">Interactive Trip Checklist</h2>
+                <p class="text-xs text-stone-500">Saved locally in your browser. Completed items are pre-checked—tap any item to update.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="checklist-progress-text" class="text-sm font-bold text-tealBackwater">0/15 (0%)</span>
+                <button type="button" onclick="resetChecklist()" class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer">
+                  Reset Defaults
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-stone-200">
+              <div id="checklist-progress-bar" class="h-full rounded-full bg-emeraldDeep transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="checklist-container" class="mt-5 grid gap-5 md:grid-cols-3"></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="mx-auto w-full max-w-6xl px-4 pb-10 pt-4 text-center text-xs text-stone-400">
+      Ex-TWers Kerala Road Trip Planner • Dec 24–30, 2026 • Built for Pranay, Ravi Teja, Chandni, Shiva Raju &amp; Anaya
+    </footer>
+  </div>
 
   <!-- ========================================================= -->
   <!-- INTERACTIVE JAVASCRIPT                                    -->
   <!-- ========================================================= -->
   <script>
-    // 1. TAB SWITCHING
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(panel => {
+    let currentMode = null;
+    let currentSubTab = 'overview';
+
+    // 1. LANDING <-> APP SHELL MODE SWITCHING
+    function enterMode(mode) {
+      currentMode = mode;
+      const landing = document.getElementById('landing-screen');
+      const shell = document.getElementById('app-shell');
+      landing.classList.add('hidden');
+      shell.classList.remove('hidden');
+      shell.classList.add('flex');
+
+      const evoPanel = document.getElementById('mode-evolution');
+      const finPanel = document.getElementById('mode-finalised');
+      const subEvo = document.getElementById('subtabs-evolution');
+      const subFin = document.getElementById('subtabs-finalised');
+      const pillFin = document.getElementById('mode-pill-finalised');
+      const pillEvo = document.getElementById('mode-pill-evolution');
+
+      if (mode === 'evolution') {
+        evoPanel.classList.remove('hidden');
+        finPanel.classList.add('hidden');
+        subEvo.classList.remove('hidden');
+        subFin.classList.add('hidden');
+
+        pillEvo.classList.add('bg-white', 'text-emeraldDeep', 'shadow-sm');
+        pillEvo.classList.remove('text-emerald-100', 'hover:text-white');
+        pillEvo.setAttribute('aria-selected', 'true');
+
+        pillFin.classList.remove('bg-white', 'text-emeraldDeep', 'shadow-sm');
+        pillFin.classList.add('text-emerald-100', 'hover:text-white');
+        pillFin.setAttribute('aria-selected', 'false');
+      } else {
+        finPanel.classList.remove('hidden');
+        evoPanel.classList.add('hidden');
+        subFin.classList.remove('hidden');
+        subEvo.classList.add('hidden');
+
+        pillFin.classList.add('bg-white', 'text-emeraldDeep', 'shadow-sm');
+        pillFin.classList.remove('text-emerald-100', 'hover:text-white');
+        pillFin.setAttribute('aria-selected', 'true');
+
+        pillEvo.classList.remove('bg-white', 'text-emeraldDeep', 'shadow-sm');
+        pillEvo.classList.add('text-emerald-100', 'hover:text-white');
+        pillEvo.setAttribute('aria-selected', 'false');
+
+        switchSubTab(currentSubTab);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToLanding() {
+      currentMode = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. FINALISED SUB-TAB SWITCHING
+    function switchSubTab(tabId) {
+      currentSubTab = tabId;
+      document.querySelectorAll('.subtab-panel').forEach(panel => {
         panel.classList.add('hidden');
       });
-      const target = document.getElementById('tab-' + tabId);
+      const target = document.getElementById('subtab-' + tabId);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-tab') === tabId;
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-subtab') === tabId;
         if (isActive) {
           btn.classList.add('bg-white', 'text-emeraldDeep', 'shadow-sm');
           btn.classList.remove('text-emerald-100', 'hover:bg-white/10');
@@ -842,7 +1426,85 @@
       });
     }
 
-    // 2. DAY FILTER (TAB 2)
+    // 3. EVOLUTION PIVOTS ACCORDION
+    function setPivotOpen(card, open) {
+      const btn = card.querySelector('button');
+      const body = card.querySelector('.pivot-body');
+      if (open) {
+        card.classList.add('accordion-open');
+        body.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        card.classList.remove('accordion-open');
+        body.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function togglePivotCard(btn) {
+      const card = btn.closest('.pivot-card');
+      const isOpen = !card.querySelector('.pivot-body').classList.contains('hidden');
+      setPivotOpen(card, !isOpen);
+      updatePivotsToggleLabel();
+    }
+
+    function toggleAllPivots() {
+      const cards = Array.from(document.querySelectorAll('.pivot-card'));
+      const anyCollapsed = cards.some(c => c.querySelector('.pivot-body').classList.contains('hidden'));
+      cards.forEach(c => setPivotOpen(c, anyCollapsed));
+      updatePivotsToggleLabel();
+    }
+
+    function updatePivotsToggleLabel() {
+      const cards = Array.from(document.querySelectorAll('.pivot-card'));
+      const anyCollapsed = cards.some(c => c.querySelector('.pivot-body').classList.contains('hidden'));
+      const btn = document.getElementById('toggle-all-pivots-btn');
+      if (btn) btn.textContent = anyCollapsed ? 'Expand All' : 'Collapse All';
+    }
+
+    // 4. DAY-BY-DAY FILTER & COLLAPSIBLE CARDS
+    function handleCardHeaderKey(event, headerEl) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleDayCard(headerEl);
+      }
+    }
+
+    function setDayCardOpen(card, open) {
+      const header = card.querySelector('[role="button"]');
+      const body = card.querySelector('.day-body');
+      if (open) {
+        card.classList.add('accordion-open');
+        body.classList.remove('hidden');
+        header.setAttribute('aria-expanded', 'true');
+      } else {
+        card.classList.remove('accordion-open');
+        body.classList.add('hidden');
+        header.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleDayCard(headerEl) {
+      const card = headerEl.closest('.day-card');
+      const isOpen = !card.querySelector('.day-body').classList.contains('hidden');
+      setDayCardOpen(card, !isOpen);
+      updateDaysToggleLabel();
+    }
+
+    function toggleAllDays() {
+      const visibleCards = Array.from(document.querySelectorAll('.day-card')).filter(c => !c.classList.contains('hidden'));
+      const anyCollapsed = visibleCards.some(c => c.querySelector('.day-body').classList.contains('hidden'));
+      visibleCards.forEach(c => setDayCardOpen(c, anyCollapsed));
+      updateDaysToggleLabel();
+    }
+
+    function updateDaysToggleLabel() {
+      const visibleCards = Array.from(document.querySelectorAll('.day-card')).filter(c => !c.classList.contains('hidden'));
+      const anyCollapsed = visibleCards.some(c => c.querySelector('.day-body').classList.contains('hidden'));
+      const btn = document.getElementById('toggle-all-days-btn');
+      if (btn) btn.textContent = anyCollapsed ? 'Expand All' : 'Collapse All';
+    }
+
     function filterDays(dayVal) {
       document.querySelectorAll('.day-card').forEach(card => {
         if (dayVal === 'all' || card.getAttribute('data-day') === dayVal) {
@@ -861,9 +1523,10 @@
           btn.classList.add('bg-stone-100', 'text-stone-700');
         }
       });
+      updateDaysToggleLabel();
     }
 
-    // 3. CURATED ON-ROUTE STOPS (REBUILT FOR FINALIZED DEC 24–30 ROUTE)
+    // 5. CURATED ON-ROUTE STOPS (EXACT 24-ITEM ARRAY)
     const stopsData = [
       // Day 1 (Dec 24–25)
       { day: 1, name: 'Isha Yoga Center & Adiyogi', type: 'on-route', detourLabel: 'Planned Stop (6 AM)', dwell: '2.5–3 hrs', tip: 'Opens 6:00 AM! Dawn views of the 112-ft Adiyogi statue, calm ashram freshen-up & breakfast before starting the 9 AM Valparai drive.', vibes: ['photo', 'Food Stop'], query: 'Isha Yoga Center, Coimbatore' },
@@ -921,7 +1584,7 @@
       document.getElementById('stops-count').textContent = `Showing ${filtered.length} stop${filtered.length === 1 ? '' : 's'}`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full rounded-2xl bg-white p-8 text-center text-sm text-stone-500 border border-stone-200">No stops match this exact combination. Try switching to "All Types & Vibes".</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-500">No stops match this filter combo. Try switching to "All Types & Vibes".</div>`;
         return;
       }
 
@@ -950,7 +1613,7 @@
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}`;
 
         return `
-          <div class="flex flex-col justify-between rounded-2xl bg-white p-4 shadow-sm border border-stone-200/80 hover:border-tealBackwater/50 transition">
+          <div class="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm hover:border-tealBackwater/50 transition">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="rounded-lg bg-stone-100 px-2 py-0.5 text-xs font-bold text-stone-700">${dayLabels[s.day]}</span>
@@ -961,8 +1624,8 @@
               <p class="mt-2 text-xs leading-relaxed text-stone-600">${s.tip}</p>
               <div class="mt-3 flex flex-wrap gap-1.5">${vibeBadges}</div>
             </div>
-            <div class="mt-4 pt-3 border-t border-stone-100">
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-sandBg px-3 py-2 text-xs font-semibold text-emeraldDeep border border-stone-200 hover:bg-emeraldDeep hover:text-white transition">
+            <div class="mt-4 border-t border-stone-100 pt-3">
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-sandBg px-3 py-2 text-xs font-semibold text-emeraldDeep hover:bg-emeraldDeep hover:text-white transition">
                 Open in Google Maps ↗
               </a>
             </div>
@@ -971,7 +1634,7 @@
       }).join('');
     }
 
-    // 4. INTERACTIVE CHECKLIST WITH LOCALSTORAGE (UPDATED V2)
+    // 6. INTERACTIVE CHECKLIST WITH LOCALSTORAGE
     const checklistGroups = [
       {
         title: '1. Stays & Bookings',
@@ -1066,8 +1729,8 @@
         }).join('');
 
         return `
-          <div class="rounded-xl bg-sandBg/60 p-4 border border-stone-200/70">
-            <h3 class="text-sm font-bold text-emeraldDeep mb-2">${group.title}</h3>
+          <div class="rounded-xl border border-stone-200/70 bg-sandBg/60 p-4">
+            <h3 class="mb-2 text-sm font-bold text-emeraldDeep">${group.title}</h3>
             <div class="space-y-1">${itemsHtml}</div>
           </div>
         `;
@@ -1078,17 +1741,17 @@
       document.getElementById('checklist-progress-bar').style.width = pct + '%';
     }
 
-    // 5. COPY WHATSAPP SUMMARY
+    // 7. COPY WHATSAPP SUMMARY
     function copyWhatsAppSummary() {
       const summary = `🌴 *Ex-TWers Kerala Road Trip (Dec 24–30, 2026)*
-👥 4 Adults + Anaya (9) | 🚗 Nexon + Rooftop Carrier
+👥 4 Adults + Anaya (9) | 🚗 Nexon + Rooftop Carrier (~1,750 km)
 
-*Finalized Route & Stays:*
+*Finalised Route & Stays:*
 • *Dec 24 Night → Dec 25 (Fri):* Blr overnight → *Isha Yoga Center (6 AM)* → 9 AM start via Valparai 40 hairpins & Malakkappara rainforest → Athirappilly. _Stay: Athirappilly Resort (⏳ ~14k for 2N)_
 • *Dec 26 (Sat):* *Athirappilly Waterfalls* (trek to base) + resort pool, valley views & campfire. _Stay: Athirappilly (Night 2)_
 • *Dec 27 (Sun):* *Thumboormuzhi Butterfly Park & Hanging Bridge* → *Kochi Beach* & lunch → *7 PM Wedding Reception (Thodupuzha)*. _Stay: Kochi Airbnb (✅ ₹3k booked)_
 • *Dec 28 (Mon):* Leave Kochi 9 AM → *Grand Villa 2-BR Super Deluxe Houseboat* (12 PM boarding at Kaippuzhamuttu near Thanneermukkom Bund). _Stay: Houseboat (✅ ₹28k booked)_
-• *Dec 29 (Tue):* 9 AM checkout → *Jatayu Earth's Center* → *Padmanabhaswamy Temple* (4:30 PM darshan + optional *Azhimala Shiva Temple*) → *Varkala Beach*. _Stay: Varkala (⏳ ~15k)_
+• *Dec 29 (Tue):* 9 AM checkout → *Jatayu Earth's Center* → *Padmanabhaswamy Temple* (4:30 PM darshan + optional *Azhimala Shiva Temple*) → *Varkala Beach*. _Stay: Varkala A-Frame (⏳ ~15k)_
 • *Dec 30 (Wed):* Early morning return from Varkala → Tenkasi/Madurai → Dindigul Biryani → Salem → Bangalore.
 
 ⚠️ *Key Reminders:*
@@ -1097,17 +1760,29 @@
 3. Traditional mundu/saree mandatory for Padmanabhaswamy Temple (zero phones inside).
 4. Log all expenses in Ravi's GPay group!`;
 
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          showToast('WhatsApp summary copied! Paste it into Ex-TWers Trip.');
+        }).catch(() => {
+          fallbackCopy(summary);
+        });
+      } else {
+        fallbackCopy(summary);
+      }
+    }
+
+    function fallbackCopy(text) {
       const ta = document.createElement('textarea');
-      ta.value = summary;
+      ta.value = text;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('Updated WhatsApp summary copied! Paste it into Ex-TWers Trip.');
+        showToast('WhatsApp summary copied! Paste it into Ex-TWers Trip.');
       } catch (err) {
-        showToast('Could not copy automatically. Please select text manually.');
+        showToast('Could not copy automatically. Please copy manually.');
       }
       document.body.removeChild(ta);
     }
