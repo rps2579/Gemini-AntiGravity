@@ -827,43 +827,46 @@
 
             <!-- Day 1: Dec 24 Night–Dec 25 (Expanded by Default) -->
             <article data-day="1" class="day-card accordion-open rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="true"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-stone-50/70 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="true"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 1 • DEC 24 NIGHT – DEC 25</span>
                     <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">⏳ Pending</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Bangalore → Isha Yoga Center → Valparai → Athirappilly</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Bangalore → Isha Yoga Center → Valparai → Athirappilly</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~555 km</span>
                     <span aria-hidden="true">•</span>
                     <span>Stay: Athirappilly (N1/2)</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-emeraldDeep/10 px-2 py-0.5 text-[11px] font-bold text-emeraldDeep">Starts 10:30 PM Dec 24</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=Bengaluru,+Karnataka&destination=Athirappilly+Water+Falls,+Kerala&waypoints=Isha+Yoga+Center,+Coimbatore|Aliyar+Dam,+Tamil+Nadu|Valparai,+Tamil+Nadu|Malakkappara,+Kerala&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                  <button
+                    type="button"
+                    aria-expanded="true"
+                    aria-label="Toggle Day 1 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600 cursor-pointer hover:bg-stone-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
@@ -940,43 +943,46 @@
 
             <!-- Day 2: Dec 26 -->
             <article data-day="2" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="false"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-stone-50/70 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-0.5 text-xs font-bold text-tealBackwater">DAY 2 • SAT, DEC 26</span>
                     <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">⏳ Pending</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly Waterfalls &amp; Resort Unwind</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly Waterfalls &amp; Resort Unwind</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~15 km local</span>
                     <span aria-hidden="true">•</span>
                     <span>Stay: Athirappilly (N2/2)</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-tealBackwater/15 px-2 py-0.5 text-[11px] font-bold text-tealBackwater">Zero Transit • 8:30 AM Start</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly+Water+Falls,+Kerala&destination=Vazhachal+Waterfalls,+Kerala&waypoints=Charpa+Falls,+Kerala&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-tealBackwater px-3.5 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle Day 2 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600 cursor-pointer hover:bg-stone-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
@@ -1037,43 +1043,46 @@
 
             <!-- Day 3: Dec 27 Wedding -->
             <article data-day="3" class="day-card rounded-2xl border-2 border-amber-300/80 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="false"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-amber-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-amber-50/40 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-marigold/15 px-2.5 py-0.5 text-xs font-bold text-marigold">DAY 3 • SUN, DEC 27</span>
                     <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emeraldDeep">✅ Booked</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly → Butterfly Park → Kochi Beach → Maria Park (near Thodupuzha)</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Athirappilly → Butterfly Park → Kochi Beach → Maria Park (near Thodupuzha)</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~180–200 km</span>
                     <span aria-hidden="true">•</span>
                     <span>Stay: Achu's House (Aluva, Kochi) (N3)</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-marigold/15 px-2 py-0.5 text-[11px] font-bold text-marigold">Wedding 7 PM</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=Athirappilly,+Kerala&destination=9.9686875,76.6685527&waypoints=Thumboormuzhi+Hanging+Bridge,+Kerala|Cherai+Beach,+Kerala|10.1006528,76.3846766&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-marigold px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-600 transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle Day 3 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-800 cursor-pointer hover:bg-amber-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body hidden border-t border-amber-100 px-4 pb-5 pt-4 sm:px-5">
@@ -1150,43 +1159,46 @@
 
             <!-- Day 4: Dec 28 Houseboat -->
             <article data-day="4" class="day-card rounded-2xl border-2 border-tealBackwater/40 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="false"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-teal-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-tealBackwater transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-teal-50/40 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-tealBackwater"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-tealBackwater/15 px-2.5 py-0.5 text-xs font-bold text-tealBackwater">DAY 4 • MON, DEC 28</span>
                     <span class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emeraldDeep">✅ Booked</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Aluva, Kochi → Alleppey (Grand Villa Houseboat)</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Aluva, Kochi → Alleppey (Grand Villa Houseboat)</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~70–75 km • ~1 hr 45 min from Aluva</span>
                     <span aria-hidden="true">•</span>
                     <span>Stay: Houseboat (N4)</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-tealBackwater/15 px-2 py-0.5 text-[11px] font-bold text-tealBackwater">Boarding 12 PM</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=10.1006528,76.3846766&destination=Kaippuzhamuttu,+Kumarakom,+Kerala&waypoints=Thanneermukkom+Bund,+Kerala&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-tealBackwater px-3.5 py-2 text-xs font-semibold text-white hover:bg-emeraldDeep transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-tealBackwater">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle Day 4 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-tealBackwater cursor-pointer hover:bg-teal-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-tealBackwater transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body hidden border-t border-teal-100 px-4 pb-5 pt-4 sm:px-5">
@@ -1267,43 +1279,46 @@
 
             <!-- Day 5: Dec 29 Jatayu + Temples + Varkala -->
             <article data-day="5" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="false"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-stone-50/70 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 5 • TUE, DEC 29</span>
                     <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">⏳ Pending</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Alleppey → Jatayu → Padmanabhaswamy → Azhimala → Varkala</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Alleppey → Jatayu → Padmanabhaswamy → Azhimala → Varkala</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~245–265 km</span>
                     <span aria-hidden="true">•</span>
                     <span>Stay: Varkala Beach (N5)</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-emeraldDeep/10 px-2 py-0.5 text-[11px] font-bold text-emeraldDeep">Darshan 4:30 PM</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=Thanneermukkom+Bund,+Kerala&destination=Varkala+Beach,+Kerala&waypoints=Jatayu+Earth's+Center,+Kerala|Sree+Padmanabhaswamy+Temple,+Thiruvananthapuram&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle Day 5 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600 cursor-pointer hover:bg-stone-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
@@ -1378,43 +1393,46 @@
 
             <!-- Day 6: Dec 30 Return -->
             <article data-day="6" class="day-card rounded-2xl border border-stone-200/80 bg-white shadow-sm overflow-hidden">
-              <div
-                role="button"
-                tabindex="0"
-                aria-expanded="false"
-                onclick="toggleDayCard(this)"
-                onkeydown="handleCardHeaderKey(event, this)"
-                class="flex flex-col gap-3 p-4 hover:bg-stone-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition cursor-pointer sm:flex-row sm:items-center sm:justify-between sm:p-5"
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div class="day-card-header flex flex-col gap-3 p-4 hover:bg-stone-50/70 transition sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  onclick="toggleDayCard(this)"
+                  class="day-toggle-btn min-w-0 flex-1 text-left rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep"
+                >
+                  <span class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-block rounded-lg bg-emeraldDeep/10 px-2.5 py-0.5 text-xs font-bold text-emeraldDeep">DAY 6 • WED, DEC 30</span>
                     <span class="inline-flex items-center rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-stone-700">🏠 Return Home</span>
-                  </div>
-                  <h3 class="mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Varkala → Madurai → Dindigul → Salem → Bangalore</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
+                  </span>
+                  <span role="heading" aria-level="3" class="block mt-1.5 text-base font-extrabold text-charcoal sm:text-lg">Varkala → Madurai → Dindigul → Salem → Bangalore</span>
+                  <span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-stone-500">
                     <span class="font-semibold text-charcoal">~685–730 km</span>
                     <span aria-hidden="true">•</span>
                     <span>Home: Bangalore</span>
-                    <span aria-hidden="true">•</span>
+                    <span class="hidden sm:inline" aria-hidden="true">•</span>
                     <span class="rounded-md bg-emeraldDeep/10 px-2 py-0.5 text-[11px] font-bold text-emeraldDeep">Roll Out 7:00 AM</span>
-                  </div>
-                </div>
+                  </span>
+                </button>
                 <div class="flex items-center justify-between gap-2.5 sm:justify-end shrink-0">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&origin=Varkala+Beach,+Kerala&destination=Bengaluru,+Karnataka&waypoints=Thenmala,+Kerala|Tenkasi,+Tamil+Nadu|Madurai,+Tamil+Nadu|Dindigul,+Tamil+Nadu|Salem,+Tamil+Nadu&travelmode=driving"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
                     class="inline-flex items-center gap-1 rounded-xl bg-emeraldDeep px-3.5 py-2 text-xs font-semibold text-white hover:bg-tealBackwater transition"
                   >
                     Open Route in Maps ↗
                   </a>
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-label="Toggle Day 6 details"
+                    onclick="toggleDayCard(this)"
+                    class="day-toggle-btn flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600 cursor-pointer hover:bg-stone-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emeraldDeep transition"
+                  >
                     <svg class="accordion-chevron h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="day-body hidden border-t border-stone-100 px-4 pb-5 pt-4 sm:px-5">
@@ -1608,7 +1626,7 @@
                     <p>• <strong>Confirmed Rate:</strong> ₹28,000 (₹27k in poll—verify)</p>
                     <p>• <strong>Advance Paid:</strong> ₹8k–₹9k paid by Chandni</p>
                     <p>• <strong>Balance:</strong> ₹19,000 due <em>before</em> cruise starts</p>
-                    <p>• <strong>Verify:</strong> Child &gt;5 yrs policy (₹1,500) for 1 Kid (9 yrs)</p>
+                    <p>• <strong>Verify:</strong> Child &gt;5 yrs policy (₹1,500) for 1 Kid</p>
                   </div>
                   <div class="rounded-xl border border-teal-100 bg-white/90 p-3.5">
                     <p class="mb-1.5 font-bold uppercase tracking-wider text-tealBackwater">Amenities &amp; Contact</p>
@@ -1877,29 +1895,23 @@
     }
 
     // 4. DAY-BY-DAY FILTER & COLLAPSIBLE CARDS
-    function handleCardHeaderKey(event, headerEl) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleDayCard(headerEl);
-      }
-    }
-
     function setDayCardOpen(card, open) {
-      const header = card.querySelector('[role="button"]');
+      const toggleBtns = card.querySelectorAll('.day-toggle-btn');
       const body = card.querySelector('.day-body');
       if (open) {
         card.classList.add('accordion-open');
         body.classList.remove('hidden');
-        header.setAttribute('aria-expanded', 'true');
+        toggleBtns.forEach(btn => btn.setAttribute('aria-expanded', 'true'));
       } else {
         card.classList.remove('accordion-open');
         body.classList.add('hidden');
-        header.setAttribute('aria-expanded', 'false');
+        toggleBtns.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
       }
     }
 
-    function toggleDayCard(headerEl) {
-      const card = headerEl.closest('.day-card');
+    function toggleDayCard(triggerEl) {
+      const card = triggerEl.closest('.day-card');
+      if (!card) return;
       const isOpen = !card.querySelector('.day-body').classList.contains('hidden');
       setDayCardOpen(card, !isOpen);
       updateDaysToggleLabel();
@@ -2057,7 +2069,7 @@
           { id: 'b2', text: 'Grand Villa 2-BR Houseboat booked for Dec 28–29 (advance paid)', defaultDone: true },
           { id: 'b3', text: 'Finalize & book Athirappilly resort for Dec 25–27 (~₹14k)', defaultDone: false },
           { id: 'b4', text: 'Finalize & book Varkala stay for Dec 29–30 (A-Frame ₹15k / Shiva’s pick)', defaultDone: false },
-          { id: 'b5', text: 'Confirm 1 Kid (9 yrs) ₹1,500 policy & meal prefs with Grand Villa (+91 9497002006)', defaultDone: false },
+          { id: 'b5', text: 'Confirm 1 Kid ₹1,500 policy & meal prefs with Grand Villa (+91 9497002006)', defaultDone: false },
         ]
       },
       {
