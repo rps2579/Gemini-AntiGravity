@@ -303,7 +303,7 @@ function setCameraMode(mode) {
 
   if (mode === 'walk') {
     controls.enabled = false;
-    camera.fov = 65;
+    camera.fov = 80;
     camera.updateProjectionMatrix();
     applyRoofMode('solid');
     applyWallMode('full');
