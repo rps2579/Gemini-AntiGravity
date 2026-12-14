@@ -23,6 +23,7 @@ let selectionBox = null;
 let roofMode = 'smart';
 let wallMode = 'full';
 let camMode = 'orbit';
+let savedOrbitState = { roofMode: 'smart', wallMode: 'full' };
 let lightPreset = 'morning';
 let coveBright = 0.80;
 let coveTemp = 3000;
@@ -45,6 +46,9 @@ let walkPitch = 0;
 let isWalkLooking = false;
 let lastWalkX = 0;
 let lastWalkY = 0;
+let walkDownX = 0;
+let walkDownY = 0;
+let walkMoved = false;
 const walkKeys = { fwd: false, back: false, left: false, right: false };
 
 const labelEls = [];
@@ -84,8 +88,12 @@ async function init() {
   controls.dampingFactor = 0.07;
   controls.maxPolarAngle = Math.PI / 2 - 0.02;
   controls.minDistance = 4;
-  controls.maxDistance = 90;
+  controls.maxDistance = 175;
   controls.target.set(0, 3.0, 1.0);
+  controls.addEventListener('start', () => {
+    camTweenPos = null;
+    camTweenLook = null;
+  });
 
   hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x3a4150, 0.65);
   scene.add(hemiLight);
@@ -173,19 +181,41 @@ function applyWallMode(mode) {
       obj.scale.y = 1;
     }
   });
+
+  // Hide 10' beams/coves/fans in Half 4' mode so they don't float across the view
+  if (mode === 'half') {
+    archRefs.smartRoofGroup.visible = false;
+    archRefs.solidRoofGroup.visible = false;
+  } else {
+    applyRoofMode(roofMode);
+  }
+}
+
+function segmentsIntersect2D(ax, az, bx, bz, cx, cz, dx, dz) {
+  const ccw = (p1x, p1z, p2x, p2z, p3x, p3z) => (p3z - p1z) * (p2x - p1x) > (p2z - p1z) * (p3x - p1x);
+  return ccw(ax, az, cx, cz, dx, dz) !== ccw(bx, bz, cx, cz, dx, dz) &&
+    ccw(ax, az, bx, bz, cx, cz) !== ccw(ax, az, bx, bz, dx, dz);
 }
 
 function updateAutoHideWalls() {
   if (wallMode !== 'autohide' || camMode === 'walk') return;
   const cx = camera.position.x;
   const cz = camera.position.z;
-  const setSide = (side, hide) => {
-    archRefs.extWallGroups[side].forEach(obj => { obj.visible = !hide; });
-  };
-  setSide('east', cx > 6);
-  setSide('west', cx < -6);
-  setSide('south', cz > 8);
-  setSide('north', cz < -8);
+  const tx = controls.target.x;
+  const tz = controls.target.z;
+
+  archRefs.wallObjects.forEach(obj => {
+    const { x1, z1, x2, z2, extSide } = obj.userData;
+    let hide = false;
+    if (extSide === 'east' && cx > FLAT_W / 2) hide = true;
+    if (extSide === 'west' && cx < -FLAT_W / 2) hide = true;
+    if (extSide === 'south' && cz > FLAT_L / 2) hide = true;
+    if (extSide === 'north' && cz < -FLAT_L / 2) hide = true;
+    if (!hide && x1 !== undefined) {
+      hide = segmentsIntersect2D(cx, cz, tx, tz, x1 + OFFSET_X, z1 + OFFSET_Z, x2 + OFFSET_X, z2 + OFFSET_Z);
+    }
+    obj.visible = !hide;
+  });
 }
 
 function addFurniture(cfg) {
@@ -264,24 +294,42 @@ function serializeLayout() {
 }
 
 function setCameraMode(mode) {
+  if (camMode === 'orbit' && mode !== 'orbit') {
+    savedOrbitState = { roofMode, wallMode };
+  }
   camMode = mode;
   document.querySelectorAll('.cammode-btn').forEach(b => b.classList.toggle('active', b.dataset.cammode === mode));
   document.getElementById('walk-pad').classList.toggle('hidden', mode !== 'walk');
 
   if (mode === 'walk') {
     controls.enabled = false;
-    applyWallMode('full');
+    camera.fov = 65;
+    camera.updateProjectionMatrix();
     applyRoofMode('solid');
+    applyWallMode('full');
     jumpToRoom(activeRoom === 'whole' ? 'hall' : activeRoom);
-    showToast('Walkthrough Mode: Use WASD / Arrows or drag to look');
+    showToast('Walkthrough: WASD / Arrows to walk, drag to look, tap furniture to select');
   } else if (mode === 'top') {
     controls.enabled = true;
+    camera.fov = 20;
+    camera.updateProjectionMatrix();
     applyRoofMode('off');
-    camTweenPos = new THREE.Vector3(0, 62, 0.01);
-    camTweenLook = new THREE.Vector3(0, 0, 0);
+    applyWallMode(savedOrbitState.wallMode);
+    controls.minAzimuthAngle = 0;
+    controls.maxAzimuthAngle = 0;
+    camTweenPos = null;
+    camTweenLook = null;
+    camera.position.set(0, 145, 0.01);
+    controls.target.set(0, 0, 0);
+    controls.update();
   } else {
     controls.enabled = true;
-    if (roofMode === 'off') applyRoofMode('smart');
+    camera.fov = 45;
+    camera.updateProjectionMatrix();
+    controls.minAzimuthAngle = -Infinity;
+    controls.maxAzimuthAngle = Infinity;
+    applyRoofMode(savedOrbitState.roofMode);
+    applyWallMode(savedOrbitState.wallMode);
     jumpToRoom(activeRoom);
   }
 }
@@ -311,14 +359,24 @@ function jumpToRoom(room) {
     return;
   }
 
+  if (camMode === 'top') {
+    const [sx, sz] = plan.spawnCenters[room] || [FLAT_W / 2, FLAT_L / 2];
+    const tx = room === 'whole' ? 0 : wx(sx);
+    const tz = room === 'whole' ? 0 : wz(sz);
+    const h = room === 'whole' ? 145 : 75;
+    camTweenPos = new THREE.Vector3(tx, h, tz + 0.01);
+    camTweenLook = new THREE.Vector3(tx, 0, tz);
+    return;
+  }
+
   const orbitPts = {
     whole: { p: [27, 26, 24], l: [0, 3.0, 1.0] },
-    hall: { p: [wx(17.5), 11, wz(35.0)], l: [wx(9.0), 2.5, wz(25.0)] },
-    kitchen: { p: [wx(12.0), 11, wz(25.0)], l: [wx(16.7), 2.5, wz(36.5)] },
-    master: { p: [wx(16.5), 12, wz(26.0)], l: [wx(6.0), 2.5, wz(36.5)] },
-    dress: { p: [wx(9.5), 10, wz(37.5)], l: [wx(3.0), 2.5, wz(44.6)] },
-    bed2: { p: [wx(16.5), 12, wz(22.0)], l: [wx(6.6), 2.5, wz(13.5)] },
-    study: { p: [wx(26.5), 11, wz(16.5)], l: [wx(16.0), 2.5, wz(9.5)] }
+    hall: { p: [wx(17.2), 7.5, wz(29.0)], l: [wx(5.5), 2.5, wz(24.5)] },
+    kitchen: { p: [wx(16.6), 7.5, wz(31.2)], l: [wx(16.6), 2.5, wz(38.5)] },
+    master: { p: [wx(11.8), 7.5, wz(32.0)], l: [wx(4.5), 2.5, wz(37.0)] },
+    dress: { p: [wx(4.5), 7.5, wz(40.5)], l: [wx(3.0), 2.5, wz(45.0)] },
+    bed2: { p: [wx(11.8), 7.5, wz(17.8)], l: [wx(5.5), 2.5, wz(13.5)] },
+    study: { p: [wx(18.5), 7.5, wz(13.2)], l: [wx(14.8), 2.5, wz(8.8)] }
   };
   const op = orbitPts[room] || orbitPts.whole;
   camTweenPos = new THREE.Vector3(...op.p);
@@ -419,6 +477,9 @@ function setupInteractions() {
       isWalkLooking = true;
       lastWalkX = e.clientX;
       lastWalkY = e.clientY;
+      walkDownX = e.clientX;
+      walkDownY = e.clientY;
+      walkMoved = false;
       return;
     }
 
@@ -448,6 +509,9 @@ function setupInteractions() {
       const dy = e.clientY - lastWalkY;
       lastWalkX = e.clientX;
       lastWalkY = e.clientY;
+      if (Math.hypot(e.clientX - walkDownX, e.clientY - walkDownY) > 5) {
+        walkMoved = true;
+      }
       walkYaw -= dx * 0.0045;
       walkPitch = Math.max(-1.1, Math.min(1.1, walkPitch - dy * 0.0045));
       updateWalkLook();
@@ -474,7 +538,13 @@ function setupInteractions() {
     }
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointerup', (e) => {
+    if (camMode === 'walk' && isWalkLooking && !walkMoved) {
+      getPointerNDC(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(furnitureItems.map(f => f.group), true);
+      selectItem(hits.length > 0 ? findItem(hits[0].object) : null);
+    }
     isWalkLooking = false;
     if (isDraggingItem) {
       isDraggingItem = false;
@@ -834,6 +904,21 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
 }
 
+function collidesWithWall(wx, wz) {
+  const lx = wx - OFFSET_X;
+  const lz = wz - OFFSET_Z;
+  for (const c of archRefs.colliders) {
+    const dx = c.x2 - c.x1;
+    const dz = c.z2 - c.z1;
+    const lenSq = dx * dx + dz * dz;
+    const t = lenSq === 0 ? 0 : Math.max(0, Math.min(1, ((lx - c.x1) * dx + (lz - c.z1) * dz) / lenSq));
+    const px = c.x1 + t * dx;
+    const pz = c.z1 + t * dz;
+    if (Math.hypot(lx - px, lz - pz) < c.pad) return true;
+  }
+  return false;
+}
+
 function animate() {
   requestAnimationFrame(animate);
 
@@ -843,12 +928,19 @@ function animate() {
     const speed = 0.16;
     const fwd = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), walkYaw);
     const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), walkYaw);
-    if (walkKeys.fwd) camera.position.addScaledVector(fwd, speed);
-    if (walkKeys.back) camera.position.addScaledVector(fwd, -speed);
-    if (walkKeys.right) camera.position.addScaledVector(right, speed);
-    if (walkKeys.left) camera.position.addScaledVector(right, -speed);
-    camera.position.x = Math.max(OFFSET_X + 0.8, Math.min(OFFSET_X + FLAT_W - 0.8, camera.position.x));
-    camera.position.z = Math.max(OFFSET_Z + 0.8, Math.min(OFFSET_Z + FLAT_L - 0.8, camera.position.z));
+    let moveX = 0;
+    let moveZ = 0;
+    if (walkKeys.fwd) { moveX += fwd.x * speed; moveZ += fwd.z * speed; }
+    if (walkKeys.back) { moveX -= fwd.x * speed; moveZ -= fwd.z * speed; }
+    if (walkKeys.right) { moveX += right.x * speed; moveZ += right.z * speed; }
+    if (walkKeys.left) { moveX -= right.x * speed; moveZ -= right.z * speed; }
+
+    const nextX = Math.max(OFFSET_X + 0.8, Math.min(OFFSET_X + FLAT_W - 0.8, camera.position.x + moveX));
+    if (!collidesWithWall(nextX, camera.position.z)) camera.position.x = nextX;
+
+    const nextZ = Math.max(OFFSET_Z + 0.8, Math.min(OFFSET_Z + FLAT_L - 0.8, camera.position.z + moveZ));
+    if (!collidesWithWall(camera.position.x, nextZ)) camera.position.z = nextZ;
+
     camera.position.y = 5.5;
   } else {
     if (camTweenPos && camTweenLook) {

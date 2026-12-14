@@ -8,6 +8,7 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
   const { flatW, flatL, ceilH } = plan.constants;
   const wallObjects = [];
   const extWallGroups = { north: [], south: [], east: [], west: [] };
+  const colliders = [];
   const coveMeshes = [];
   const coveLights = [];
   const cobLights = [];
@@ -75,10 +76,13 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
       grp.add(skirt);
     }
 
-    grp.userData = { fullH, baseH, isLintel: baseH >= 4.0, bodyMesh: mesh, extSide };
+    grp.userData = { fullH, baseH, isLintel: baseH >= 4.0, bodyMesh: mesh, extSide, x1, z1, x2, z2 };
     flatGroup.add(grp);
     wallObjects.push(grp);
     if (extSide) extWallGroups[extSide].push(grp);
+    if (baseH < 4.5 && fullH > 1.5) {
+      colliders.push({ x1, z1, x2, z2, pad: t / 2 + 0.55 });
+    }
   }
 
   plan.walls.forEach(w => {
@@ -116,7 +120,7 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
       grp.add(b);
     });
 
-    grp.userData = { isWindow: true, sillH, topH, extSide };
+    grp.userData = { isWindow: true, sillH, topH, extSide, x1, z1, x2, z2 };
     flatGroup.add(grp);
     wallObjects.push(grp);
     if (extSide) extWallGroups[extSide].push(grp);
@@ -164,7 +168,7 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
     }
     grp.add(pivot);
 
-    grp.userData = { isDoor: true, extSide };
+    grp.userData = { isDoor: true, extSide, x1, z1, x2, z2 };
     flatGroup.add(grp);
     wallObjects.push(grp);
     if (extSide) extWallGroups[extSide].push(grp);
@@ -195,6 +199,7 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
       grp.add(post);
     }
     flatGroup.add(grp);
+    colliders.push({ x1, z1, x2, z2, pad: 0.65 });
   });
 
   // Bathroom sanitaryware
@@ -317,6 +322,7 @@ export function buildArchitectureAndRoof(flatGroup, plan, textures) {
   return {
     wallObjects,
     extWallGroups,
+    colliders,
     smartRoofGroup,
     solidRoofGroup,
     coveMeshes,
