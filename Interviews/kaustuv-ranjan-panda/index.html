@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Interview Guide — Kaustuv Ranjan Panda (Entry-Level Full-Stack)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --header-offset: 112px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 4rem;
+    }
+
+    /* Compact Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .candidate-title {
+      min-width: 0;
+    }
+
+    .candidate-title h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .candidate-sub {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sm:hover {
+      background: var(--surface-muted);
+      border-color: #cbd5e1;
+    }
+
+    .btn-sm.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-sm.primary:hover {
+      background: #1d4ed8;
+    }
+
+    /* Horizontally Scrollable Nav */
+    .nav-scroll {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem 0.55rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text);
+      background: #e2e8f0;
+    }
+
+    .nav-pill.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    section {
+      scroll-margin-top: var(--header-offset);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hide-mobile {
+        display: none;
+      }
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    ul.crisp {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    ul.crisp li {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    ul.crisp li strong {
+      font-weight: 600;
+    }
+
+    .callout {
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: #78350f;
+    }
+
+    .callout strong {
+      color: #451a03;
+    }
+
+    .snapshot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .chip.warn {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    /* Collapsible Question Cards */
+    .q-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 1.1rem 0 0.55rem;
+    }
+
+    .q-group-title:first-of-type {
+      margin-top: 0.25rem;
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    details.q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    details.q-card[open] {
+      border-color: #93c5fd;
+    }
+
+    details.q-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+    }
+
+    details.q-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.q-card summary:hover {
+      background: #f8fafc;
+    }
+
+    .q-summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      min-width: 0;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .q-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.48rem;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .q-tag.resume { background: #ede9fe; color: #5b21b6; }
+    .q-tag.concept { background: #e0f2fe; color: #0369a1; }
+    .q-tag.market { background: #fef3c7; color: #92400e; }
+    .q-tag.frontend { background: #dcfce7; color: #166534; }
+    .q-tag.backend { background: #ffe4e6; color: #9f1239; }
+    .q-tag.db { background: #f3e8ff; color: #6b21a8; }
+
+    .q-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .q-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      padding-top: 0.15rem;
+    }
+
+    .score-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .score-pill[data-state="good"] {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .score-pill[data-state="mid"] {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .score-pill[data-state="weak"] {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.q-card[open] .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .q-body {
+      border-top: 1px solid var(--border);
+      padding: 0.95rem 1rem 1rem;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-block {
+      font-size: 0.88rem;
+    }
+
+    .q-block-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .q-context {
+      background: var(--surface-muted);
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.87rem;
+    }
+
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      .signals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .signal-box {
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.86rem;
+    }
+
+    .signal-box.good {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+
+    .signal-box.bad {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+    }
+
+    .signal-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .signal-box.good .signal-title { color: var(--green); }
+    .signal-box.bad .signal-title { color: var(--red); }
+
+    .signal-box ul {
+      margin: 0;
+      padding-left: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .followup {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .followup strong {
+      color: var(--text);
+    }
+
+    .rate-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .rate-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.24rem 0.52rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .rate-btn[data-active="true"][data-rate="good"] {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .rate-btn[data-active="true"][data-rate="mid"] {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .rate-btn[data-active="true"][data-rate="weak"] {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    /* Career Track Cards */
+    .track-card {
+      border-top: 4px solid var(--accent);
+    }
+
+    .track-card.tier-high {
+      border-top-color: #7c3aed;
+    }
+
+    .track-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    .track-badge.base {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .track-badge.high {
+      background: #f3e8ff;
+      color: #6d28d9;
+    }
+
+    .score-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+
+    .score-counts {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media print {
+      .site-header, .rate-group, .header-actions { display: none; }
+      details.q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="candidate-title">
+        <h1>Mock Interview: Kaustuv Ranjan Panda</h1>
+        <p class="candidate-sub">B.Tech CSE (2024, BPUT) · MERN Stack (Besant) · First-Time Call</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-sm" id="toggleAllBtn">Expand All</button>
+        <button type="button" class="btn-sm hide-mobile" id="resetScoresBtn">Reset Marks</button>
+      </div>
+    </div>
+    <nav class="nav-scroll" aria-label="Interview sections">
+      <a class="nav-pill active" href="#intro">1. Intro</a>
+      <a class="nav-pill" href="#concepts">2. Big-Picture Concepts</a>
+      <a class="nav-pill" href="#market">3. Market &amp; Target</a>
+      <a class="nav-pill" href="#mock-qs">4. Mock Questions</a>
+      <a class="nav-pill" href="#plan-base">5. 5L–10L Plan</a>
+      <a class="nav-pill" href="#plan-high">6. 10L+ Plan</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Resume Snapshot & First-Call Framing -->
+    <section id="intro">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 1</span> Quick Intro &amp; Icebreaker</h2>
+        <span class="time-tag">~5 mins · Set comfort first</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Candidate Snapshot (From Resume)</h3>
+          <ul class="crisp">
+            <li><strong>Degree:</strong> B.Tech CSE, BPUT Odisha (2020–2024).</li>
+            <li><strong>Training:</strong> MERN Stack at Besant Technology (no paid work exp listed).</li>
+            <li><strong>Stack:</strong> JS, Python, SQL, React, Tailwind, Node/Express, MongoDB, MySQL.</li>
+            <li><strong>Projects:</strong> AI Image Enhancer, World Atlas, Nutrition Tracker API (JWT).</li>
+          </ul>
+          <div class="snapshot-bar">
+            <span class="chip warn">2024 Grad → ~2 yr gap to clarify</span>
+            <span class="chip warn">Institute projects vs real prod</span>
+            <span class="chip">No DSA / Testing / TypeScript listed</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>How to Open (First-Time Call)</h3>
+          <ul class="crisp">
+            <li><strong>Warm start:</strong> "This is a friendly mock + career feedback call, not a pass/fail test."</li>
+            <li><strong>2-min intro prompt:</strong> "Tell me your journey from B.Tech 2024 till today — what have you built recently?"</li>
+            <li><strong>Listen for:</strong> Honesty about the 2024–2026 timeline, energy, and clarity of speech.</li>
+            <li><strong>Observe:</strong> Does he recite memorized resume lines or speak naturally about what he built?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 0.85rem;">
+        <strong>Interviewer Note:</strong> Besant Technology is a coaching institute. Gently probe what he built <em>independently</em> after the course vs what was guided in class.
+      </div>
+    </section>
+
+    <!-- Section 2: Big-Picture Concept Probe -->
+    <section id="concepts">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 2</span> Probing Overall Concept Understanding</h2>
+        <span class="time-tag">~10 mins · Architecture &amp; Mental Model</span>
+      </div>
+
+      <div class="q-list">
+        <details class="q-card" data-qid="c1">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag concept">End-to-End Flow</span></div>
+              <div class="q-text">Q1. When a user clicks "Login" in your React app and sees their dashboard, what happens step by step across browser, network, server, and DB?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Tests if he understands the whole web lifecycle as one connected system, rather than isolated React + Node tutorials.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>React sends HTTPS <code>POST /login</code> with email/password JSON via Axios/fetch.</li>
+                <li>Express route validates input, fetches user from MongoDB, compares hashed password (bcrypt).</li>
+                <li>Server signs a JWT with a secret, returns it; client stores it and sends it in <code>Authorization: Bearer</code> header for dashboard data.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions "HTTP status codes (200/401)", "password hashing (bcrypt)", "stateless JWT".</li>
+                  <li>Explains CORS, JSON payload, and how protected routes verify the token via middleware.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "React connects directly to MongoDB" or "passwords are checked with <code>===</code>".</li>
+                  <li>Mixes up frontend state with backend session; cannot explain where JWT lives or why it's sent back.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> Why do we hash passwords instead of encrypting them?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="c2">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag concept">Data &amp; Databases</span></div>
+              <div class="q-text">Q2. Your resume lists both MongoDB and MySQL. If you build an e-commerce or banking app tomorrow, which one do you pick and why?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Checks if he chooses tech by trade-offs (relations, transactions, schema) rather than "MERN uses Mongo so I use Mongo".</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Pick MySQL (SQL) for banking/orders where strict schema, foreign-key relations, and ACID transactions matter.</li>
+                <li>Pick MongoDB (NoSQL) for flexible/nested documents, catalogs with varying attributes, or rapid schema changes.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Uses words like "ACID transactions", "joins/relations", "fixed vs flexible schema".</li>
+                  <li>Gives a clear real-world reason (e.g., money transfer cannot be half-completed).</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "MongoDB is faster/newer so it's always better" or "MySQL is only for old apps".</li>
+                  <li>Cannot explain what a foreign key or transaction means in plain English.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> What happens if two users buy the last item at the exact same second?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="c3">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag concept">Runtime &amp; Async</span></div>
+              <div class="q-text">Q3. JavaScript is single-threaded. Then how does Node.js handle 1,000 API requests without freezing?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Core mental model for both frontend (UI freeze) and backend (Node.js scalability).</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Node uses non-blocking I/O and the Event Loop: slow tasks (DB/network/file) are offloaded to OS/libuv.</li>
+                <li>When a task finishes, its callback/Promise resumes in the queue while the main thread serves other requests.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions "Event Loop", "non-blocking I/O", "call stack vs callback/microtask queue".</li>
+                  <li>Knows CPU-heavy loops (e.g., giant image processing) <em>will</em> still block Node.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "Node creates a new thread for every user" or "async/await makes JS multi-threaded".</li>
+                  <li>Only recites "Event loop" without explaining what happens when a DB query waits.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> What is the difference between <code>await</code> and <code>Promise.all()</code>?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 3: Market Understanding & Target -->
+    <section id="market">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 3</span> Market Reality &amp; Target Alignment</h2>
+        <span class="time-tag">~8 mins · Career Clarity</span>
+      </div>
+
+      <div class="q-list">
+        <details class="q-card" data-qid="m1">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag market">Target &amp; Timeline</span></div>
+              <div class="q-text">Q4. What exact roles and companies are you targeting right now, and what has your job search looked like since graduating in 2024?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Uncovers realism, expectations (CTC, location, role), and whether he is applying blindly vs strategically.</div>
+            <div class="q-block">
+              <div class="q-block-label">What to Listen For</div>
+              <ul class="crisp">
+                <li>Target clarity: Full-Stack / Frontend (React) / Backend (Node) — not "any IT job".</li>
+                <li>Application strategy: Naukri/LinkedIn cold applies only, or referrals, startups, and GitHub outreach?</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Knows difference between service companies, mid-sized SaaS, and early startups.</li>
+                  <li>Has a realistic plan for his 2024 gap and actively builds/commits code weekly.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "I just apply on LinkedIn Easy Apply and nobody calls back" with zero portfolio proof.</li>
+                  <li>Expects 12L+ solely because of a 4-month MERN certificate without DSA or prod depth.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Probe:</strong> How many interviews have you given so far, and where did you get stuck?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="m2">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag market">AI Era &amp; Market</span></div>
+              <div class="q-text">Q5. Today anyone can generate a React/Express CRUD app using ChatGPT or Cursor in 10 minutes. Why should a company hire a junior developer like you?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Tests his awareness of the 2026 Indian entry-level market — boilerplate is free; debugging, ownership, and judgment are valued.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>AI writes snippets, but engineers understand business requirements, debug edge cases, and verify security/performance.</li>
+                <li>Uses AI as a speed multiplier while owning architecture, Git reviews, and production fixes.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions debugging AI bugs, understanding trade-offs, security, and team collaboration.</li>
+                  <li>Admits using AI smartly to learn faster rather than blindly copy-pasting code.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Gets defensive ("AI can't code like humans") or clueless ("I don't know, companies still need coders").</li>
+                  <li>Shows zero awareness that entry-level hiring bar has shifted upward.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> Tell me one bug AI couldn't fix for you, and how you solved it.</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 4: Mock Technical Questions -->
+    <section id="mock-qs">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 4</span> Entry-Level Mock Questions (Resume-Based)</h2>
+        <span class="time-tag">~20 mins · Pick 4–6 based on flow</span>
+      </div>
+
+      <div class="q-group-title">A. Projects Deep-Dive (Verify Real Ownership)</div>
+      <div class="q-list">
+        <details class="q-card" data-qid="q1">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag resume">Nutrition Tracker API</span></div>
+              <div class="q-text">Q6. Walk me through your JWT + RBAC middleware. How do you ensure User A cannot delete User B's tracked food entry?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> He highlighted JWT + RBAC in both Experience and Nutrition Tracker API. This checks if he knows Authentication vs Authorization (IDOR prevention).</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Auth middleware verifies JWT signature with <code>jwt.verify()</code> and attaches <code>req.user.id</code> &amp; role.</li>
+                <li>Controller checks ownership: <code>foodEntry.userId === req.user.id</code> (or queries <code>{_id, userId: req.user.id}</code>) before deleting; returns 403/404 otherwise.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Separates Authentication (who you are) from Authorization (what you can access).</li>
+                  <li>Mentions checking resource ownership in DB query, <code>401</code> vs <code>403</code>, token expiry.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Thinks having a valid JWT middleware alone stops User A from deleting User B's ID.</li>
+                  <li>Trusts <code>userId</code> sent in <code>req.body</code> instead of reading it from the verified token.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> If a user logs out or gets hacked, how do you invalidate a JWT?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="q2">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag resume">World Atlas / AI Image Enhancer</span></div>
+              <div class="q-text">Q7. In World Atlas or AI Image Enhancer, how did you handle slow API responses, loading states, errors, and API keys?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> He wrote "Owned end-to-end from development to deployment" and used online AI APIs. Checks real frontend engineering habits &amp; secret safety.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>UI states: <code>loading</code>, <code>error</code>, and <code>empty</code> states using <code>try/catch/finally</code>; debounced search in World Atlas.</li>
+                <li>API keys should never be exposed in React client bundle (<code>VITE_</code>/<code>REACT_APP_</code> is public); proxy via backend.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions "debouncing search", "aborting stale requests", "image size/type validation".</li>
+                  <li>Knows <code>.env</code> in React is still visible in browser Network tab / JS bundle.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "I put my API key in <code>.env</code> in React so it's hidden and secure".</li>
+                  <li>Triggers an API call on every keystroke without debounce or error fallback UI.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> Where is it deployed, and what broke during deployment?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-group-title">B. JavaScript &amp; React Fundamentals</div>
+      <div class="q-list">
+        <details class="q-card" data-qid="q3">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag frontend">JavaScript</span></div>
+              <div class="q-text">Q8. Explain closures and <code>this</code> / arrow functions with a practical example where you used or tripped over them.</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Most common entry-level JS filter in Indian interviews. Tests whether he understands lexical scope vs memorized definitions.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Closure: an inner function remembers variables from its outer scope even after the outer function returns (used in debounce, private state, React handlers).</li>
+                <li>Arrow functions don't have their own <code>this</code>; they inherit <code>this</code> from the surrounding lexical scope.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Gives a real example (counter, debounce timer, stale state in <code>useEffect</code>).</li>
+                  <li>Uses terms "lexical scope", "outer function execution finished", "reference retained".</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Only says "function inside function" without explaining memory/scope retention.</li>
+                  <li>Thinks arrow functions are just shorter syntax with no difference in <code>this</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> What is the difference between <code>==</code> and <code>===</code>, or <code>let</code> vs <code>var</code> in a loop?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="q4">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag frontend">React.js</span></div>
+              <div class="q-text">Q9. In React, why shouldn't we mutate state directly, why do lists need a unique <code>key</code>, and how does <code>useEffect</code> cleanup work?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Core React mental model. Every React interview for 5L–10L asks these three concepts.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>React compares state by reference (<code>Object.is</code>); mutating an array/object keeps the same reference so React skips re-render.</li>
+                <li><code>key</code> helps reconciliation track which item changed/moved; array index breaks when items are added/reordered.</li>
+                <li><code>useEffect</code> cleanup runs before the next effect or unmount (clears timers, listeners, AbortController).</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions "reference comparison", "re-render trigger", "reconciliation / diffing".</li>
+                  <li>Explains why index as <code>key</code> causes input focus/state bugs on list filter/delete.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Says "<code>key</code> is just to remove the console warning" or "use index as key".</li>
+                  <li>Doesn't know what dependency array <code>[]</code> vs <code>[x]</code> vs omitted does in <code>useEffect</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> When would you lift state up vs use Context API?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="q-group-title">C. Backend, REST APIs, SQL &amp; Debugging</div>
+      <div class="q-list">
+        <details class="q-card" data-qid="q5">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag backend">Node &amp; Express</span></div>
+              <div class="q-text">Q10. How do Express middlewares work, and how do you structure global error handling so your server doesn't crash on bad input?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> He built 10+ REST APIs. Checks if he writes clean Express code (validation, <code>next(err)</code>, status codes) vs happy-path only.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Middleware runs in order with <code>(req, res, next)</code>; it logs, parses JSON, or verifies auth, then calls <code>next()</code> or ends the response.</li>
+                <li>Error middleware has 4 params <code>(err, req, res, next)</code>; async errors are caught and passed to <code>next(err)</code> to return clean 4xx/5xx JSON.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Mentions <code>next()</code>, middleware execution order, input validation (Joi/Zod), and <code>400/401/404/500</code>.</li>
+                  <li>Knows not to leak stack traces to clients in production.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Forgets <code>next()</code> and can't explain why the request hangs forever.</li>
+                  <li>Returns <code>200 OK</code> with <code>{ error: "..." }</code> or puts <code>try/catch</code> nowhere.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> Difference between <code>PUT</code> and <code>PATCH</code>?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="q6">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag db">SQL &amp; MongoDB</span></div>
+              <div class="q-text">Q11. Given <code>Users</code> and <code>Orders</code> tables in MySQL, how do you get each user's total spend — including users with zero orders?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> He lists SQL &amp; MySQL on his resume. This classic 1-minute query checks if he actually knows SQL beyond <code>SELECT *</code>.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Use <code>LEFT JOIN Orders ON Users.id = Orders.user_id</code> (so zero-order users aren't dropped like in <code>INNER JOIN</code>).</li>
+                <li><code>GROUP BY Users.id</code> with <code>COALESCE(SUM(Orders.amount), 0)</code>.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Immediately picks <code>LEFT JOIN</code> over <code>INNER JOIN</code> and mentions <code>GROUP BY</code> + <code>SUM</code>.</li>
+                  <li>Knows <code>WHERE</code> filters rows before grouping while <code>HAVING</code> filters after.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Doesn't know the difference between <code>INNER JOIN</code> and <code>LEFT JOIN</code>.</li>
+                  <li>Says "I'll fetch all users and all orders in Node.js and loop in JS".</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Follow-up:</strong> What is a database index, and why not index every column?</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="q-card" data-qid="q7">
+          <summary>
+            <div class="q-summary-left">
+              <div class="q-meta"><span class="q-tag concept">Problem Solving / Git</span></div>
+              <div class="q-text">Q12. Live scenario: Your React frontend shows a blank page after calling your Express API, and Network tab shows a CORS or 500 error. How do you debug it?</div>
+            </div>
+            <div class="q-summary-right">
+              <span class="score-pill"></span>
+              <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </summary>
+          <div class="q-body">
+            <div class="q-context"><strong>Context:</strong> Tests practical debugging instincts — far more predictive for entry-level jobs than memorized definitions.</div>
+            <div class="q-block">
+              <div class="q-block-label">Expected Answer</div>
+              <ul class="crisp">
+                <li>Check Browser Console for JS crash (e.g., <code>undefined.map</code>) and Network tab for status/response payload.</li>
+                <li>If CORS: fix allowed origin/headers on Express (<code>cors</code> middleware). If 500: check Express server logs &amp; test endpoint directly in Postman.</li>
+              </ul>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box good">
+                <div class="signal-title">Good Understanding (Green Flags)</div>
+                <ul>
+                  <li>Isolates frontend vs network vs backend systematically using DevTools + Postman + server logs.</li>
+                  <li>Knows CORS is enforced by the browser and configured on the server.</li>
+                </ul>
+              </div>
+              <div class="signal-box bad">
+                <div class="signal-title">Weak Understanding (Red Flags)</div>
+                <ul>
+                  <li>Randomly restarts server / reinstalls <code>node_modules</code> without reading console or logs.</li>
+                  <li>Installs a Chrome CORS extension and thinks that fixes it for users.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-footer">
+              <span class="followup"><strong>Bonus check:</strong> Ask how he resolves a Git merge conflict on a team branch.</span>
+              <div class="rate-group">
+                <button type="button" class="rate-btn" data-rate="good">Strong</button>
+                <button type="button" class="rate-btn" data-rate="mid">Okay</button>
+                <button type="button" class="rate-btn" data-rate="weak">Weak</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="score-summary" style="margin-top: 1rem;">
+        <div>
+          <strong style="font-size: 0.9rem;">Live Call Scorecard</strong>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">Tap Strong / Okay / Weak inside questions as you go</div>
+        </div>
+        <div class="score-counts">
+          <span style="color: var(--green);">Strong: <span id="countGood">0</span></span>
+          <span style="color: var(--amber);">Okay: <span id="countMid">0</span></span>
+          <span style="color: var(--red);">Weak: <span id="countWeak">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Pointers for 5L - 10L Entry Job -->
+    <section id="plan-base">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 5</span> Pointers to Break In (₹5 LPA – ₹10 LPA)</h2>
+        <span class="time-tag">Target: Service, Mid-Size SaaS, Early Startups</span>
+      </div>
+
+      <div class="card track-card">
+        <span class="track-badge base">Base Entry Track · ₹5L – ₹10L</span>
+        <div class="grid-2" style="margin-top: 0.4rem;">
+          <div>
+            <h3>1. Fix Resume &amp; Proof of Work</h3>
+            <ul class="crisp">
+              <li><strong>Remove generic fluff:</strong> Replace "3+ apps, 10+ APIs" with live deployed links + clean GitHub READMEs.</li>
+              <li><strong>Make 1 flagship project real:</strong> Upgrade Nutrition Tracker + UI into one full-stack deployed app with real users/edge cases.</li>
+              <li><strong>Address the 2024 gap positively:</strong> Show continuous GitHub commits, freelance/open-source fixes, or a live portfolio.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>2. Nail Core Fundamentals</h3>
+            <ul class="crisp">
+              <li><strong>JS + React machine coding:</strong> Practice building a searchable, paginated, debounced UI in 45 mins without tutorials.</li>
+              <li><strong>Backend &amp; SQL basics:</strong> Be rock-solid on REST status codes, JWT vs cookies, Express error handling, and SQL Joins.</li>
+              <li><strong>Basic DSA (Easy–Medium):</strong> Arrays, Strings, HashMaps, Two Pointers — enough to clear screening tests cleanly.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--border);">
+          <h3>3. Smart Job-Hunt Tactics in India</h3>
+          <ul class="crisp">
+            <li><strong>Don't rely only on LinkedIn Easy Apply:</strong> Target Wellfound (AngelList), Instahyre, Cutshort, YC Work at a Startup, and Naukri (updated daily).</li>
+            <li><strong>Cold-message founders/EMs:</strong> Send a 3-line message with your live app link + 1 specific feature you built — beats 500 generic resumes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Pointers for 10L+ Entry / Upgrade -->
+    <section id="plan-high">
+      <div class="section-head">
+        <h2><span class="step-badge">Step 6</span> Pointers to Target ₹10 LPA+</h2>
+        <span class="time-tag">Target: Product Companies &amp; High-Bar Startups</span>
+      </div>
+
+      <div class="card track-card tier-high">
+        <span class="track-badge high">High-Bar Track · ₹10L+</span>
+        <p style="margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
+          Be candid with him: at ₹10L+, companies don't pay for "I can build a CRUD app". They filter for problem-solving speed, production habits, and depth.
+        </p>
+        <div class="grid-3">
+          <div>
+            <h3>1. DSA &amp; CS Core</h3>
+            <ul class="crisp">
+              <li><strong>LeetCode consistency:</strong> 150–200 curated problems (Trees, Graphs, Sliding Window, Binary Search, DP basics).</li>
+              <li><strong>CS fundamentals:</strong> OS (threads/processes), DBMS (indexing, normalization, ACID), and Computer Networks (HTTP/HTTPS, DNS, TCP).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>2. Production-Grade Stack</h3>
+            <ul class="crisp">
+              <li><strong>Add TypeScript + Testing:</strong> Most ₹10L+ React/Node teams expect TypeScript and basic unit/API tests (Jest/Vitest).</li>
+              <li><strong>Beyond CRUD:</strong> Learn Redis caching, rate limiting, pagination/indexing, Docker basics, and proper CI/CD pipelines.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>3. Standout Signal</h3>
+            <ul class="crisp">
+              <li><strong>Real-world project complexity:</strong> Build something with real-time updates (WebSockets), queues, or payments — not another Country/Food CRUD.</li>
+              <li><strong>System thinking:</strong> Practice explaining trade-offs ("why I chose X over Y") calmly in 60 seconds.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'kaustuv_mock_scores_v1';
+      const qCards = Array.from(document.querySelectorAll('details.q-card'));
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const resetScoresBtn = document.getElementById('resetScoresBtn');
+      const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+
+      // Load saved ratings
+      let scores = {};
+      try {
+        scores = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (_) {
+        scores = {};
+      }
+
+      function renderScores() {
+        let good = 0, mid = 0, weak = 0;
+        qCards.forEach((card) => {
+          const qid = card.dataset.qid;
+          const val = scores[qid] || '';
+          const pill = card.querySelector('.score-pill');
+          if (pill) {
+            pill.dataset.state = val;
+            pill.textContent = val === 'good' ? 'Strong' : val === 'mid' ? 'Okay' : val === 'weak' ? 'Weak' : '';
+          }
+          card.querySelectorAll('.rate-btn').forEach((btn) => {
+            btn.dataset.active = btn.dataset.rate === val ? 'true' : 'false';
+          });
+          if (val === 'good') good++;
+          if (val === 'mid') mid++;
+          if (val === 'weak') weak++;
+        });
+        document.getElementById('countGood').textContent = good;
+        document.getElementById('countMid').textContent = mid;
+        document.getElementById('countWeak').textContent = weak;
+      }
+
+      // Rating click handler
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rate-btn');
+        if (!btn) return;
+        const card = btn.closest('details.q-card');
+        if (!card) return;
+        const qid = card.dataset.qid;
+        const rate = btn.dataset.rate;
+        scores[qid] = scores[qid] === rate ? '' : rate;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+        } catch (_) {}
+        renderScores();
+      });
+
+      // Expand / Collapse all
+      function updateToggleLabel() {
+        const anyClosed = qCards.some((d) => !d.open);
+        toggleAllBtn.textContent = anyClosed ? 'Expand All' : 'Collapse All';
+      }
+
+      toggleAllBtn.addEventListener('click', () => {
+        const shouldOpen = qCards.some((d) => !d.open);
+        qCards.forEach((d) => { d.open = shouldOpen; });
+        updateToggleLabel();
+      });
+
+      qCards.forEach((d) => d.addEventListener('toggle', updateToggleLabel));
+
+      resetScoresBtn.addEventListener('click', () => {
+        scores = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        renderScores();
+      });
+
+      // Active nav pill on scroll
+      const sections = Array.from(document.querySelectorAll('main section'));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navPills.forEach((pill) => {
+                const match = pill.getAttribute('href') === '#' + id;
+                pill.classList.toggle('active', match);
+                if (match) {
+                  pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: '-120px 0px -65% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+
+      renderScores();
+      updateToggleLabel();
+    })();
+  </script>
+</body>
+</html>
