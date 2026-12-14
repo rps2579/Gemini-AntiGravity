@@ -1,0 +1,83 @@
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #12151c;
+  color: #f3f4f6;
+  user-select: none;
+}
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.glass {
+  background: rgba(18, 21, 28, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+.custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e7cca0;
+  cursor: pointer;
+  border: 2px solid #14171f;
+}
+.room-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: rgba(16, 19, 25, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f1f5f9;
+  white-space: nowrap;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s;
+}
+.room-label span {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  color: #cbd5e1;
+}
+.seg-btn {
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.seg-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+.seg-btn.active { background: rgba(231, 204, 160, 0.22); color: #f3dbb2; }

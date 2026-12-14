@@ -1,0 +1,12 @@
+[
+  { "type": "folding_chair", "name": "IKEA Folding Chair", "w": 1.5, "d": 1.5, "h": 2.6, "color": "#d4b48c", "icon": "🪑" },
+  { "type": "armchair", "name": "Minimalist Armchair", "w": 2.6, "d": 2.6, "h": 2.7, "color": "#e5ddd0", "icon": "🛋️" },
+  { "type": "bookshelf", "name": "Books & Cables Cabinet", "w": 2.5, "d": 1.25, "h": 8.5, "color": "#f3efe6", "icon": "📚" },
+  { "type": "sit_stand", "name": "Sit-Stand Desk + Dual Monitors", "w": 5.0, "d": 2.2, "h": 2.5, "color": "#d4b48c", "icon": "🖥️", "special": true },
+  { "type": "plant", "name": "Indoor Potted Plant", "w": 1.4, "d": 1.4, "h": 4.2, "color": "#e5ddd0", "icon": "🪴" },
+  { "type": "floor_lamp", "name": "Warm Arch Floor Lamp", "w": 1.4, "d": 1.4, "h": 5.8, "color": "#2e333b", "icon": "💡" },
+  { "type": "split_ac", "name": "Split AC Unit (Wall)", "w": 3.2, "d": 0.8, "h": 1.0, "color": "#f3efe6", "icon": "❄️" },
+  { "type": "rug", "name": "Soft Textured Area Rug", "w": 7.5, "d": 5.2, "h": 0.05, "color": "#e5ddd0", "icon": "🧶" },
+  { "type": "wardrobe_slide", "name": "Sliding Wardrobe", "w": 6.5, "d": 2.0, "h": 8.8, "color": "#f3efe6", "icon": "🚪", "special": true },
+  { "type": "custom_cab", "name": "Custom Carpenter Cabinet", "w": 3.5, "d": 1.5, "h": 2.8, "color": "#f3efe6", "icon": "🪵" }
+]

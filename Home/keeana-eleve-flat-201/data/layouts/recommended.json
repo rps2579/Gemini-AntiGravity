@@ -1,0 +1,37 @@
+{
+  "name": "Recommended Minimalist Layout",
+  "items": [
+    { "type": "sofa_bed", "name": "3-Seater Sofa-Cum-Bed", "w": 6.8, "d": 3.0, "h": 2.8, "x": 5.5, "z": 28.6, "rot": 180, "color": "#cfc7bc", "special": true },
+    { "type": "tv_unit", "name": "Floating TV Console + PS5", "w": 6.8, "d": 1.3, "h": 4.8, "x": 5.5, "z": 20.5, "rot": 0, "color": "#d4b48c" },
+    { "type": "custom_cab", "name": "Minimalist Low Coffee Table", "w": 3.4, "d": 1.9, "h": 1.2, "x": 5.5, "z": 25.0, "rot": 0, "color": "#d4b48c" },
+    { "type": "rug", "name": "Soft Textured Area Rug", "w": 7.8, "d": 5.4, "h": 0.05, "x": 5.5, "z": 25.3, "rot": 0, "color": "#e5ddd0" },
+    { "type": "custom_cab", "name": "Entrance Shoe & Key Console", "w": 3.2, "d": 1.0, "h": 3.0, "x": 0.85, "z": 26.2, "rot": 90, "color": "#f3efe6" },
+    { "type": "dining_table", "name": "Expandable 6-Seater Dining Table", "w": 5.5, "d": 1.2, "h": 2.5, "x": 19.0, "z": 25.0, "rot": -90, "color": "#d4b48c", "special": true },
+    { "type": "folding_chair", "name": "IKEA Folding Chair 1", "w": 1.5, "d": 1.5, "h": 2.6, "x": 17.2, "z": 23.4, "rot": 90, "color": "#d4b48c" },
+    { "type": "folding_chair", "name": "IKEA Folding Chair 2", "w": 1.5, "d": 1.5, "h": 2.6, "x": 17.2, "z": 25.0, "rot": 90, "color": "#d4b48c" },
+    { "type": "folding_chair", "name": "IKEA Folding Chair 3", "w": 1.5, "d": 1.5, "h": 2.6, "x": 17.2, "z": 26.6, "rot": 90, "color": "#d4b48c" },
+    { "type": "folding_chair", "name": "IKEA Folding Chair 4", "w": 1.5, "d": 1.5, "h": 2.6, "x": 15.8, "z": 25.0, "rot": 90, "color": "#d4b48c" },
+    { "type": "washbasin_vanity", "name": "Washbasin Vanity + Backlit Mirror", "w": 2.6, "d": 1.4, "h": 5.6, "x": 19.1, "z": 17.0, "rot": -90, "color": "#f3efe6" },
+    { "type": "plant", "name": "Indoor Potted Plant", "w": 1.4, "d": 1.4, "h": 4.2, "x": 18.8, "z": 20.8, "rot": 0, "color": "#e5ddd0" },
+
+    { "type": "kitchen_east", "name": "East Main Counter (24\")", "w": 2.0, "d": 11.0, "h": 2.8, "x": 18.9, "z": 36.5, "rot": 0, "color": "#f3efe6" },
+    { "type": "kitchen_west", "name": "West Secondary Worktop (16\")", "w": 1.35, "d": 7.5, "h": 2.8, "x": 14.1, "z": 38.2, "rot": 0, "color": "#f3efe6" },
+    { "type": "fridge", "name": "Double-Door Refrigerator", "w": 2.3, "d": 2.3, "h": 5.8, "x": 14.6, "z": 32.3, "rot": 90, "color": "#2e333b" },
+    { "type": "custom_cab", "name": "Front-Load Washing Machine", "w": 2.0, "d": 2.0, "h": 2.8, "x": 15.2, "z": 45.2, "rot": 0, "color": "#f3efe6" },
+
+    { "type": "king_bed", "name": "King Platform Bed", "w": 6.5, "d": 6.8, "h": 3.3, "x": 3.8, "z": 36.0, "rot": 90, "color": "#cfc7bc" },
+    { "type": "custom_cab", "name": "Floating Nightstand L", "w": 1.5, "d": 1.5, "h": 1.7, "x": 1.1, "z": 31.8, "rot": 90, "color": "#d4b48c" },
+    { "type": "custom_cab", "name": "Floating Nightstand R", "w": 1.5, "d": 1.5, "h": 1.7, "x": 1.1, "z": 40.1, "rot": 90, "color": "#d4b48c" },
+    { "type": "l_wardrobe", "name": "L-Shape Dress Wardrobe + Vanity", "w": 5.2, "d": 5.2, "h": 8.8, "x": 3.0, "z": 44.7, "rot": 0, "color": "#f3efe6", "special": true },
+
+    { "type": "queen_bed", "name": "Queen Platform Bed", "w": 5.5, "d": 6.6, "h": 3.2, "x": 7.2, "z": 15.8, "rot": 180, "color": "#cfc7bc" },
+    { "type": "wardrobe_slide", "name": "Full-Height Sliding Wardrobe", "w": 6.8, "d": 2.0, "h": 8.8, "x": 1.3, "z": 14.2, "rot": 90, "color": "#f3efe6", "special": true },
+    { "type": "custom_cab", "name": "North Window Dresser / Desk", "w": 3.6, "d": 1.5, "h": 2.5, "x": 10.6, "z": 5.6, "rot": 0, "color": "#d4b48c" },
+
+    { "type": "sit_stand", "name": "Motorized Sit-Stand Desk (32\"+24\")", "w": 5.0, "d": 2.2, "h": 2.5, "x": 14.6, "z": 11.4, "rot": 90, "color": "#d4b48c", "special": true },
+    { "type": "treadmill", "name": "Under-Desk Walking Treadmill", "w": 4.2, "d": 1.7, "h": 0.45, "x": 16.0, "z": 11.4, "rot": 0, "color": "#2e333b" },
+    { "type": "ergo_chair", "name": "Ergonomic Task Chair", "w": 2.0, "d": 2.0, "h": 3.4, "x": 17.5, "z": 11.4, "rot": -90, "color": "#2e333b" },
+    { "type": "bookshelf", "name": "Books, Cables & Tools Cabinet", "w": 2.5, "d": 1.25, "h": 8.5, "x": 14.1, "z": 7.6, "rot": 90, "color": "#f3efe6" },
+    { "type": "printer_3d", "name": "3D Printer + Filament Cabinet", "w": 2.3, "d": 2.0, "h": 4.5, "x": 14.5, "z": 5.9, "rot": 90, "color": "#2e333b" }
+  ]
+}
